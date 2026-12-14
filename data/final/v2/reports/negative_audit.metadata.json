@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-11-29T05:44:39.135449Z",
+  "tool": "tools/negative_audit.py",
+  "status": "model_assisted_triage_not_a_relabel",
+  "method": "Every v1 label=0 row was scored by src/annotate/auto_annotator.py (cue extraction + heuristic score). Only engine-actionable suggestions are exported; confidences are triage priorities, not calibrated probabilities.",
+  "n_negatives_screened": 1375,
+  "risk_counts": {
+    "no_actionable_signal": 1279,
+    "review_candidate": 87,
+    "high_priority": 9
+  },
+  "n_exported": 96,
+  "by_agency": {
+    "BangkoSentralngPilipinas": {
+      "review_candidate": 1
+    },
+    "DDBgov": {
+      "review_candidate": 3
+    },
+    "OfficeOfTheVicePresidentPH": {
+      "review_candidate": 1
+    },
+    "OfficialPDIC": {
+      "review_candidate": 1
+    },
+    "PhilHealthofficial": {
+      "high_priority": 1,
+      "review_candidate": 2
+    },
+    "bfp": {
+      "review_candidate": 3
+    },
+    "birgovph": {
+      "review_candidate": 2
+    },
+    "civilservicegovph": {
+      "review_candidate": 1
+    },
+    "denr": {
+      "review_candidate": 1
+    },
+    "deped": {
+      "review_candidate": 5,
+      "high_priority": 1
+    },
+    "dilg": {
+      "review_candidate": 10,
+      "high_priority": 1
+    },
+    "doh": {
+      "review_candidate": 3
+    },
+    "dost_pagasa": {
+      "review_candidate": 4
+    },
+    "dostpchrd": {
+      "review_candidate": 1
+    },
+    "dpwh": {
+      "review_candidate": 38,
+      "high_priority": 5
+    },
+    "dti": {
+      "review_candidate": 1
+    },
+    "fdagovph": {
+      "review_candidate": 3
+    },
+    "nationalyouthcommission": {
+      "review_candidate": 1
+    },
+    "ndrrmc": {
+      "review_candidate": 2
+    },
+    "nncofficial": {
+      "review_candidate": 1
+    },
+    "officialbureauofimmigration": {
+      "review_candidate": 1
+    },
+    "pidsgovph": {
+      "review_candidate": 2
+    },
+    "professionalregulationcommission": {
+      "high_priority": 1
+    }
+  },
+  "by_language": {
+    "fil": 49,
+    "eng": 23,
+    "mixed": 24
+  },
+  "label_changes": 0,
+  "instruction": "A flagged row needs independent human review before its v1 label may change. Do not use the engine's suggestion as ground truth; do not select test rows by model error."
+}

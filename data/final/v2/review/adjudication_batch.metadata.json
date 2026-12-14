@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-11-29T05:44:33.893407+00:00",
+  "n_disagreements": 0,
+  "n_decision_rows": 0,
+  "policy": "Only rows with differing actionability labels or differing routing status/agency values are exported. No final answer is supplied.",
+  "human_gate": "BLOCKED until an authentic adjudicator supplies a decision"
+}

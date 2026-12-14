@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-11-29T05:44:38.752456Z",
+  "splits_used": [
+    "train",
+    "dev"
+  ],
+  "test_ids_used": 0,
+  "families": {
+    "action_verb": 3,
+    "action_object": 3,
+    "info_question": 3,
+    "positive_without_marker": 3,
+    "complaint": 3,
+    "request_marker": 3,
+    "negative_with_marker": 3,
+    "reaction": 3,
+    "strong_frame": 3,
+    "thanks": 3,
+    "refusal": 0
+  },
+  "examples": {
+    "action_verb": [
+      {
+        "comment_id": "fb_doh_0004",
+        "split": "train",
+        "label": "1",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "WE ARE TAXPAYERS. WE DESERVE CLEAN WATER, NOT A PAIL WITH A FILTER. Every Filipino pays taxes. The tricycle driver, the OFW, the vendor, the employee,...",
+        "cues": "fix; clean; build"
+      },
+      {
+        "comment_id": "fb_doh_0049",
+        "split": "train",
+        "label": "0",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "DaiKaren Baquero they are not yet included",
+        "cues": "include"
+      },
+      {
+        "comment_id": "fb_deped_0012",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "request_marker + action_verb",
+        "text": "Aircon at Electric fan at dagdagan ang mga classroom para hindi congested at iwas sa sobrang init sa room sana at hindi \"SANDO\" ang solusyon! Napaka l...",
+        "cues": "dagdagan"
+      }
+    ],
+    "action_object": [
+      {
+        "comment_id": "fb_doh_0004",
+        "split": "train",
+        "label": "1",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "WE ARE TAXPAYERS. WE DESERVE CLEAN WATER, NOT A PAIL WITH A FILTER. Every Filipino pays taxes. The tricycle driver, the OFW, the vendor, the employee,...",
+        "cues": "id; driver; tax"
+      },
+      {
+        "comment_id": "fb_doh_0009",
+        "split": "train",
+        "label": "0",
+        "language": "mixed",
+        "rule": "adjudicated",
+        "text": "How about yong filtration kit ng dswd po na timba with filter?safe din po ba yon inomin at prinipromote pa nationwide?",
+        "cues": "id"
+      },
+      {
+        "comment_id": "fb_doh_0011",
+        "split": "train",
+        "label": "0",
+        "language": "mixed",
+        "rule": "information_question",
+        "text": "Waiting po sa reaction sa filtered water from balde na isinagawa ng kabilang ahensya…",
+        "cues": "action; water"
+      }
+    ],
+    "info_question": [
+      {
+        "comment_id": "fb_doh_0004",
+        "split": "train",
+        "label": "1",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "WE ARE TAXPAYERS. WE DESERVE CLEAN WATER, NOT A PAIL WITH A FILTER. Every Filipino pays taxes. The tricycle driver, the OFW, the vendor, the employee,...",
+        "cues": "when; who"
+      },
+      {
+        "comment_id": "fb_doh_0005",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "information_question",
+        "text": "Bakit tahimik kau sa balde filter serye na test na ba kung safe gamitin. . .",
+        "cues": "bakit"
+      },
+      {
+        "comment_id": "fb_doh_0011",
+        "split": "train",
+        "label": "0",
+        "language": "mixed",
+        "rule": "information_question",
+        "text": "Waiting po sa reaction sa filtered water from balde na isinagawa ng kabilang ahensya…",
+        "cues": "ilan"
+      }
+    ],
+    "positive_without_marker": [
+      {
+        "comment_id": "fb_doh_0004",
+        "split": "train",
+        "label": "1",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "WE ARE TAXPAYERS. WE DESERVE CLEAN WATER, NOT A PAIL WITH A FILTER. Every Filipino pays taxes. The tricycle driver, the OFW, the vendor, the employee,...",
+        "cues": "fix; clean"
+      },
+      {
+        "comment_id": "fb_deped_0007",
+        "split": "train",
+        "label": "1",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "Benifits for private school Teachers",
+        "cues": ""
+      },
+      {
+        "comment_id": "fb_deped_0015",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "Tapos solusyon sa mainit na classroom mag sando???? Hindi ventilation????",
+        "cues": ""
+      }
+    ],
+    "complaint": [
+      {
+        "comment_id": "fb_doh_0016",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "complaint_without_remedy",
+        "text": "Walang say about sa filtration ng tubig ulan buseng?",
+        "cues": "walang"
+      },
+      {
+        "comment_id": "fb_doh_0059",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "strong_frame + action_object",
+        "text": "Bkt kailangan may consent kung sure naman sa ituturok???dapat kung may program na ganyan walang consent o waver kaya ninyo isinusulong dhl prevention ...",
+        "cues": "walang"
+      },
+      {
+        "comment_id": "fb_deped_0012",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "request_marker + action_verb",
+        "text": "Aircon at Electric fan at dagdagan ang mga classroom para hindi congested at iwas sa sobrang init sa room sana at hindi \"SANDO\" ang solusyon! Napaka l...",
+        "cues": "napaka; sobrang"
+      }
+    ],
+    "request_marker": [
+      {
+        "comment_id": "fb_doh_0025",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "Department of Health (Philippines), hindi po ba kayo naguusap ng DSWD NCR? Sana iisa ang layunin nyo na para sa kapakanan ng mga pilipino!",
+        "cues": "sana; sana"
+      },
+      {
+        "comment_id": "fb_doh_0055",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "dapat may paliwanag din nka post dito anong meaning ng hpv na yan hnde ganyan lang",
+        "cues": "dapat"
+      },
+      {
+        "comment_id": "fb_doh_0059",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "strong_frame + action_object",
+        "text": "Bkt kailangan may consent kung sure naman sa ituturok???dapat kung may program na ganyan walang consent o waver kaya ninyo isinusulong dhl prevention ...",
+        "cues": "dapat; kailangan"
+      }
+    ],
+    "negative_with_marker": [
+      {
+        "comment_id": "fb_doh_0025",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "Department of Health (Philippines), hindi po ba kayo naguusap ng DSWD NCR? Sana iisa ang layunin nyo na para sa kapakanan ng mga pilipino!",
+        "cues": "sana; sana"
+      },
+      {
+        "comment_id": "fb_deped_0019",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "Ayos na naman sila s pondo... Sana???",
+        "cues": "sana"
+      },
+      {
+        "comment_id": "fb_deped_0037",
+        "split": "train",
+        "label": "0",
+        "language": "eng",
+        "rule": "strong_frame + action_object",
+        "text": "Madami tayo hangarin sa education but most importantly we need to help each other and not let anyone from the government use it on us",
+        "cues": "need to"
+      }
+    ],
+    "reaction": [
+      {
+        "comment_id": "fb_doh_0026",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "gratitude_or_reaction",
+        "text": "So ano msasabi nyo sa gusto ng Pangulo nyo? Haha",
+        "cues": "haha"
+      },
+      {
+        "comment_id": "fb_deped_0021",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "Sana bawat room may apat na bagong electric fan mula sa MOOE bilang paghahanda sa El Nino. Tutal may dagdag naman pala na po do.",
+        "cues": "haha"
+      },
+      {
+        "comment_id": "fb_dpwh_0007",
+        "split": "train",
+        "label": "0",
+        "language": "eng",
+        "rule": "adjudicated",
+        "text": "True silence means bouncing back stronger than before, and that's exactly what's happening here. Thank you, Sec.Vince Dizon, <NAME>, and the entire te...",
+        "cues": "true"
+      }
+    ],
+    "strong_frame": [
+      {
+        "comment_id": "fb_doh_0055",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "dapat may paliwanag din nka post dito anong meaning ng hpv na yan hnde ganyan lang",
+        "cues": "dapat"
+      },
+      {
+        "comment_id": "fb_doh_0059",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "strong_frame + action_object",
+        "text": "Bkt kailangan may consent kung sure naman sa ituturok???dapat kung may program na ganyan walang consent o waver kaya ninyo isinusulong dhl prevention ...",
+        "cues": "dapat; kailangan"
+      },
+      {
+        "comment_id": "fb_deped_0004",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "Sana po abot sa schools ang suporta para di kailangan mag-sando ng mga bata hehe",
+        "cues": "kailangan"
+      }
+    ],
+    "thanks": [
+      {
+        "comment_id": "fb_deped_0003",
+        "split": "train",
+        "label": "0",
+        "language": "fil",
+        "rule": "gratitude_or_reaction",
+        "text": "deped ask ko lang po .may mga mabubuting guro pa kaya sa panahong ngayun po salamat po",
+        "cues": "salamat; salamat po"
+      },
+      {
+        "comment_id": "fb_deped_0005",
+        "split": "train",
+        "label": "1",
+        "language": "mixed",
+        "rule": "adjudicated",
+        "text": "Sana ay magfocus po kayo kung paano nyo maituturo sa mga bata ang TUNAY NA PAGKATAKOT SA DIYOS at maging models or examples po kayo. Thank you po",
+        "cues": "thank you"
+      },
+      {
+        "comment_id": "fb_deped_0016",
+        "split": "train",
+        "label": "1",
+        "language": "fil",
+        "rule": "adjudicated",
+        "text": "sir sana rin po matutukan din po ninyo ang ibang guro na marunong mag malasakit at mag mahal at hindi maging pabaya sa mga nasasakupang mga adviser at...",
+        "cues": "salamat; salamat po"
+      }
+    ],
+    "refusal": []
+  },
+  "note": "Development examples supporting the cue inventory; not gold labels."
+}

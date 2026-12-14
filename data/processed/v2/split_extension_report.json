@@ -1,0 +1,21 @@
+{
+  "v1_rows_kept": {
+    "train": 1161,
+    "dev": 248,
+    "test": 248
+  },
+  "new_rows_assigned": 10416,
+  "new_rows_skipped_existing": 0,
+  "split_totals": {
+    "train": 8452,
+    "dev": 1811,
+    "test": 1810
+  },
+  "ratios": {
+    "train": 0.7,
+    "dev": 0.15,
+    "test": 0.15
+  },
+  "grouped_by": "post_id",
+  "note": "v1 split membership is preserved exactly; only new posts were placed."
+}

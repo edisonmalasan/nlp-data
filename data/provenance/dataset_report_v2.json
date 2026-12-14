@@ -1,0 +1,127 @@
+{
+  "artifact": "dataset_report_v2",
+  "generated_at": "2026-11-29T05:44:36.145611Z",
+  "builder": "tools/build_dataset_report.py",
+  "sources": [
+    "data/processed/dataset_v1.csv",
+    "data/processed/dataset_v1_ext.csv",
+    "data/processed/posts_v1.csv",
+    "data/provenance/government_agencies.csv",
+    "data/processed/dataset_v1.metadata.json"
+  ],
+  "historical_report": {
+    "path": "data/provenance/dataset_report.json",
+    "left_unchanged": true,
+    "reported_n_usable": 1682,
+    "reported_n_posts": 173,
+    "reported_n_agencies": 48,
+    "status": "stale historical snapshot; superseded by this regenerated report"
+  },
+  "units": {
+    "primary_comments": 1657,
+    "extension_comments": 1828,
+    "source_posts_in_dataset": 196,
+    "source_posts_in_master": 212,
+    "source_posts_in_metadata": 212,
+    "source_registry_rows": 62,
+    "distinct_registry_agency_ids": 47,
+    "source_pages_in_primary": 44,
+    "distinct_agency_ids_in_primary": 44
+  },
+  "primary": {
+    "labels": {
+      "0": 1375,
+      "1": 282
+    },
+    "actionable_rate": 0.1702,
+    "languages": {
+      "mixed": 374,
+      "fil": 755,
+      "eng": 528
+    },
+    "platforms": {
+      "facebook": 1657
+    },
+    "strata": {
+      "recent": 1626,
+      "invites": 31
+    },
+    "per_agency": {
+      "dpwh": 502,
+      "deped": 268,
+      "dilg": 151,
+      "doh": 77,
+      "OfficeOfTheVicePresidentPH": 47,
+      "bfp": 39,
+      "PhilHealthofficial": 37,
+      "professionalregulationcommission": 37,
+      "dost_pagasa": 36,
+      "birgovph": 34,
+      "dacentralphilippines": 33,
+      "fdagovph": 33,
+      "dswd": 28,
+      "piopaf": 28,
+      "nationalmuseumofthephilippines": 22,
+      "dti": 19,
+      "BangkoSentralngPilipinas": 19,
+      "pagcor.ph": 18,
+      "dostpchrd": 18,
+      "officialbureauofimmigration": 16,
+      "PHIVOLCS": 15,
+      "OfficialLRTA": 15,
+      "ndrrmc": 14,
+      "nsc.gov.ph": 14,
+      "nncofficial": 14,
+      "DOSTph": 11,
+      "pidsgovph": 11,
+      "civilservicegovph": 11,
+      "denr": 10,
+      "PhilippineNavy": 10,
+      "NationalBureauofInvestigationOfficial": 9,
+      "DOSTASTI": 8,
+      "boiphilippines": 8,
+      "DDBgov": 8,
+      "DOFPH": 6,
+      "portsauthorityph": 6,
+      "CCCPhl": 4,
+      "DOST.FNRI": 4,
+      "pnacph": 4,
+      "pnagovph": 3,
+      "OfficialPDIC": 3,
+      "PhStockExchange": 3,
+      "nationalyouthcommission": 2,
+      "pcsoofficialsocialmedia": 2
+    },
+    "top10_posts": {
+      "fb_deped_c7adea76301e5bdc": 209,
+      "fb_dpwh_24364576a353a509": 204,
+      "fb_dpwh_c6df40e102162fdf": 106,
+      "fb_dpwh_77fb0b7cb1f05e9e": 85,
+      "fb_dilg_55360bfda32fa270": 85,
+      "fb_dpwh_8da3cbe8f169597b": 32,
+      "fb_dpwh_80b98a13f1a42f4f": 30,
+      "fb_dpwh_a5eff28a3c3e499b": 29,
+      "fb_doh_3f0026fd16fae3dc": 23,
+      "fb_deped_2d702ca032c46ec7": 21
+    },
+    "top10_share": 0.4973,
+    "agencies_under_40": 39
+  },
+  "extension": {
+    "n_rows": 1828,
+    "platforms": {
+      "facebook": 1657,
+      "youtube": 101,
+      "x": 70
+    },
+    "routing_coverage": "none in v2; primary sidecar covers 1,657 rows only"
+  },
+  "registry": {
+    "by_platform": {
+      "facebook": 47,
+      "youtube": 10,
+      "x": 5
+    }
+  },
+  "note": "Counts are reported by unit. Primary (Facebook only), extension (all platforms), posts, source pages and distinct agency ids are not interchangeable denominators."
+}

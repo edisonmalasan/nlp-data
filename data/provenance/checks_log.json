@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-11-29T05:44:51.390084+00:00",
+  "runner": "tools/run_all_checks.py",
+  "all_ok": true,
+  "n_steps": 18,
+  "n_failed": 0,
+  "steps": [
+    {
+      "name": "mandates",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/build_mandate_registry.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.21,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\provenance\\agency_mandates.csv: 47 mandate rows, 17 web_verified, 30 needs_official_source\n",
+      "stderr": ""
+    },
+    {
+      "name": "routing",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe src/annotate/routing.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.56,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\processed\\v2\\routing_draft.csv (1657 rows)\n  statuses: {'not_applicable': 1375, 'unknown': 102, 'assigned': 57, 'ambiguous': 107, 'outside_scope': 16}\n  assigned to verified mandates: 57\n  report -> C:\\Users\\Edison\\Desktop\\nlp-data\\data\\processed\\v2\\routing_draft.metadata.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "blind_export",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe src/annotate/review_workflow.py export",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.33,
+      "stdout": "exported blind batches to C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\review\n  blind_test_actionability.csv: 248 rows\n  blind_positive_routing.csv: 282 rows\n  blind_negative_audit.csv: 300 rows\n  review_id map (admin only): C:\\Users\\Edison\\Desktop\\nlp-data\\data\\processed\\v2\\review_id_map.csv\n",
+      "stderr": ""
+    },
+    {
+      "name": "agreement",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe src/annotate/review_workflow.py agreement",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.29,
+      "stdout": "agreement report -> C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\reports\\review_agreement.json\n  actionability pairs=0 kappa=None (BLOCKED)\n  human decision rows=0 model=0\n",
+      "stderr": ""
+    },
+    {
+      "name": "adjudication_export",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe src/annotate/review_workflow.py adjudication",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.51,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\review\\adjudication_batch.csv (0 disputed rows) and C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\review\\adjudication_batch.metadata.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "merge",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe src/annotate/review_workflow.py merge",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.73,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\processed\\v2\\routing_merged.csv (1657 rows)  status={'unreviewed_draft': 1657}\n",
+      "stderr": ""
+    },
+    {
+      "name": "collection_audit",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/collection_audit.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.96,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\docs\\COLLECTION_AUDIT.md\nwrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\reports\\collection_audit.json\n  primary rows=1657 ext=1828 posts=196\n",
+      "stderr": ""
+    },
+    {
+      "name": "dataset_report",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/build_dataset_report.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.57,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\provenance\\dataset_report_v2.json\n  primary=1657 extension=1828 posts=196 (master 212) agencies=44\n",
+      "stderr": ""
+    },
+    {
+      "name": "privacy_audit",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/privacy_audit.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 2.1,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\docs\\PRIVACY_AUDIT.md\nwrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\reports\\privacy_audit.json\n  artifacts=23 flagged=11 hits={'mention': 196, 'url': 166, 'email': 35, 'phone': 0, 'zero_width': 0}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cue_examples",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/cue_examples.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.51,
+      "stdout": "wrote C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\reports\\cue_examples.md; test ids used: 0\n  families: {'action_verb': 3, 'action_object': 3, 'info_question': 3, 'positive_without_marker': 3, 'complaint': 3, 'request_marker': 3, 'negative_with_marker': 3, 'reaction': 3, 'strong_frame': 3, 'thanks': 3, 'refusal': 0}\n",
+      "stderr": ""
+    },
+    {
+      "name": "negative_audit",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/negative_audit.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.38,
+      "stdout": "screened 1375 negatives -> 96 flagged ({'no_actionable_signal': 1279, 'review_candidate': 87, 'high_priority': 9})\n  C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\reports\\negative_audit.csv\n  C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\\reports\\negative_audit.metadata.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "build_check",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/build_v2_release.py --check",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.21,
+      "stdout": "READY TO BUILD PROVISIONAL v2 (research gates remain blocked)\n",
+      "stderr": ""
+    },
+    {
+      "name": "validate_v1",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/validate_dataset.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.56,
+      "stdout": "[PASS] V-01  schema matches the contract exactly\n         34 columns (expected order from contract)\n[PASS] V-01b  dataset parses as CSV\n         1657 rows\n[PASS] V-02  row count meets the target\n         1657 rows, need >= 600\n[PASS] V-03  comment_id unique, non-null, well-formed\n         bad_format=0 duplicates=0 empty=0\n[PASS] V-04  label in {0,1} and label_str agrees\n         bad_label=0 label_str_mismatch=0\n[PASS] V-05  platform / language / boolean columns hold allowed values\n         platform=0 language=0 bool=0\n[PASS] V-06  label_2 and agreement are consistent\n         bad_label_2=0 agreement_empty_mismatch=0 agreement_value_mismatch=0\n[PASS] V-07  denormalized post fields match posts_v1.csv\n         missing_post=0 field_mismatches=0\n[PASS] V-08  normalized text is non-empty and free of PII patterns\n         empty=0 pii={}\n[PASS] V-09  no residual exact duplicates\n         0 duplicated dedup_keys\n[PASS] V-10  split files exist, are disjoint, and match the split column\n         missing=[] column_mismatch=0 in_multiple_splits=0\n[PASS] V-11  no duplicate and no post straddles two splits\n         duplicate_leak=0 post_leak=0\n[PASS] V-12  class balance\n         actionable=282 other=1375 rate=0.170 agencies=44 agencies_under_40=39 (reported, not gated)\n[PASS] V-13  n_tokens matches the normalized text\n         0 mismatches\n[PASS] V-14  metadata is complete\n         all required keys present\n[PASS] V-15  test class prior within 0.10 of train\n         train=0.171 test=0.169 drift=0.001\n[PASS] V-16  lineage reconciles and agency fields match the registry\n         missing_agency=0 unknown_agency=0 agency_name_mismatch=0 agency_abbr_mismatch=0 raw=4415 candidate=1657 excluded=2758 labeled=1657 usable=1657 rows=1657 split_total=1657 reconciles=True\n[PASS] V-17  annotation completeness, verification and reliability\n         bad_verification=0 verified=136 (need >= 100) relabeled=332/1657 (need >= 332) kappa=0.7225 (need >= 0.6) method='llm_assisted'\n\n18 checks, 0 errors\nreport -> data/processed/validation_report.txt\n",
+      "stderr": ""
+    },
+    {
+      "name": "validate_v2_first",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/validate_v2.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.77,
+      "stdout": "[PASS] V2-01  released v1 package preserved since the baseline commit\n         10 tracked files; changed_vs_HEAD=[] missing=[] (MANIFEST.json itself left untouched)\n[PASS] V2-02  v1 schema / labels / splits unchanged\n         cols=34 labels={'0': 1375, '1': 282} splits={'test': 248, 'train': 1161, 'dev': 248}\n[PASS] V2-03  routing table is 1:1 with the dataset\n         rows=1657 duplicates=0 missing=0 extra=0\n[PASS] V2-04  routing status agrees with the binary label\n         bad_status=0 negative_with_target=0 positive_not_applicable=0\n[PASS] V2-05  candidate agency ids valid, unique and deterministic\n         invalid=0 non_deterministic=0\n[PASS] V2-06  routing evidence present; assignments cite a verified mandate\n         assigned=57 no_evidence=0 unverified_mandate=0\n[PASS] V2-07  review provenance is honest (no invented human checks)\n         bad_values=0 claimed_human_rows=0 authentic_human_decisions=0\n[PASS] V2-08  blind review batches hide labels, cues and proposed agencies\n         problems=[]\n[PASS] V2-09  no duplicate or post leaks between splits\n         duplicate_leak=0 post_leak=0\n[PASS] V2-10  primary dataset keeps the 34-column contract; routing is sidecar-only\n         header_matches_contract=True routing_fields_in_dataset=[]\n[PASS] V2-11  release counts reconcile with the v2 manifest\n         manifest={'n_rows': 1657, 'actionable': 282, 'other': 1375, 'extension_rows': 1828, 'extension_routing_coverage': 'none — sidecar covers the 1,657 primary rows only', 'routing_rows': 1657, 'routing_status_counts': {'not_applicable': 1375, 'unknown': 102, 'assigned': 57, 'ambiguous': 107, 'outside_scope': 16}, 'verified_mandates': 17} dataset_rows=1657 routing_rows=1657\n[PASS] V2-12  research gates declared blocked (not a released study)\n         agreement_status=BLOCKED_no_independent_decisions human_rows=0 routing_status=provisional_draft_not_human_verified\n[PASS] V2-13  extension coverage declared honestly\n         ext_rows=1828 routing_fields=[] manifest_ext=1828 coverage=none — sidecar covers the 1,657 primary rows only\n[PASS] V2-14  all negatives screened for missed positives\n         screened=1375 exported=96 high=9 label_changes=0 bad=0\n\n14 checks, 0 errors\n",
+      "stderr": ""
+    },
+    {
+      "name": "build_package",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/build_v2_release.py --build",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.98,
+      "stdout": "Provisional package written to C:\\Users\\Edison\\Desktop\\nlp-data\\data\\final\\v2\n  {'n_rows': 1657, 'actionable': 282, 'other': 1375, 'extension_rows': 1828, 'extension_routing_coverage': 'none — sidecar covers the 1,657 primary rows only', 'routing_rows': 1657, 'routing_status_counts': {'not_applicable': 1375, 'unknown': 102, 'assigned': 57, 'ambiguous': 107, 'outside_scope': 16}, 'verified_mandates': 17}\n  splits: {'train': 1161, 'dev': 248, 'test': 248}\n  files: 50 + MANIFEST.json\n  STATUS: PROVISIONAL — research gates blocked\n",
+      "stderr": ""
+    },
+    {
+      "name": "validate_v2_final",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tools/validate_v2.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 0.53,
+      "stdout": "[PASS] V2-01  released v1 package preserved since the baseline commit\n         10 tracked files; changed_vs_HEAD=[] missing=[] (MANIFEST.json itself left untouched)\n[PASS] V2-02  v1 schema / labels / splits unchanged\n         cols=34 labels={'0': 1375, '1': 282} splits={'test': 248, 'train': 1161, 'dev': 248}\n[PASS] V2-03  routing table is 1:1 with the dataset\n         rows=1657 duplicates=0 missing=0 extra=0\n[PASS] V2-04  routing status agrees with the binary label\n         bad_status=0 negative_with_target=0 positive_not_applicable=0\n[PASS] V2-05  candidate agency ids valid, unique and deterministic\n         invalid=0 non_deterministic=0\n[PASS] V2-06  routing evidence present; assignments cite a verified mandate\n         assigned=57 no_evidence=0 unverified_mandate=0\n[PASS] V2-07  review provenance is honest (no invented human checks)\n         bad_values=0 claimed_human_rows=0 authentic_human_decisions=0\n[PASS] V2-08  blind review batches hide labels, cues and proposed agencies\n         problems=[]\n[PASS] V2-09  no duplicate or post leaks between splits\n         duplicate_leak=0 post_leak=0\n[PASS] V2-10  primary dataset keeps the 34-column contract; routing is sidecar-only\n         header_matches_contract=True routing_fields_in_dataset=[]\n[PASS] V2-11  release counts reconcile with the v2 manifest\n         manifest={'n_rows': 1657, 'actionable': 282, 'other': 1375, 'extension_rows': 1828, 'extension_routing_coverage': 'none — sidecar covers the 1,657 primary rows only', 'routing_rows': 1657, 'routing_status_counts': {'not_applicable': 1375, 'unknown': 102, 'assigned': 57, 'ambiguous': 107, 'outside_scope': 16}, 'verified_mandates': 17} dataset_rows=1657 routing_rows=1657\n[PASS] V2-12  research gates declared blocked (not a released study)\n         agreement_status=BLOCKED_no_independent_decisions human_rows=0 routing_status=provisional_draft_not_human_verified\n[PASS] V2-13  extension coverage declared honestly\n         ext_rows=1828 routing_fields=[] manifest_ext=1828 coverage=none — sidecar covers the 1,657 primary rows only\n[PASS] V2-14  all negatives screened for missed positives\n         screened=1375 exported=96 high=9 label_changes=0 bad=0\n\n14 checks, 0 errors\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "command": "C:\\Users\\Edison\\AppData\\Local\\Programs\\Python\\Python39\\python.exe tests/run_all.py",
+      "exit_code": 0,
+      "ok": true,
+      "seconds": 9.16,
+      "stdout": "\n==================================================================\ntest_clean\n==================================================================\n\n  test_clean: OK\n\n==================================================================\ntest_to_interim\n==================================================================\n\n  test_to_interim: OK\n\n==================================================================\ntest_scraper\n==================================================================\n\n  test_scraper: OK\n\n==================================================================\ntest_split_validate\n==================================================================\n\n  test_split_validate: OK\n\n==================================================================\ntest_v2\n==================================================================\nimported 1 decisions, rejected 2\n  decisions -> C:\\Users\\Edison\\AppData\\Local\\Temp\\tmpeztq8mkc\\decisions.jsonl\n  log -> C:\\Users\\Edison\\AppData\\Local\\Temp\\tmpeztq8mkc\\log.json\nwrote C:\\Users\\Edison\\AppData\\Local\\Temp\\tmp_kihqmiy\\merged.csv (1657 rows)  status={'unreviewed_draft': 1656, 'human_agreed': 1}\nimported 0 decisions, rejected 1\n  decisions -> C:\\Users\\Edison\\AppData\\Local\\Temp\\tmpgxmb8jht\\o.jsonl\n  log -> C:\\Users\\Edison\\AppData\\Local\\Temp\\tmpgxmb8jht\\l.json\nwrote C:\\Users\\Edison\\AppData\\Local\\Temp\\tmp5y292xlx\\adj.csv (2 disputed rows) and C:\\Users\\Edison\\AppData\\Local\\Temp\\tmp5y292xlx\\adj.metadata.json\n\n  test_v2: OK\n\n==================================================================\nALL TESTS PASSED\n",
+      "stderr": ""
+    },
+    {
+      "name": "manifest_checksums",
+      "command": "tools/run_all_checks.py",
+      "exit_code": 0,
+      "ok": true,
+      "problems": []
+    }
+  ],
+  "note": "Exit status covers technical checks only. Human review, adviser approval and mandate verification remain externally blocked; no approval is inferred by this runner."
+}

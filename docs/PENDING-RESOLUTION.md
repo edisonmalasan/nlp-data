@@ -14,13 +14,14 @@ fallback can be closed by deciding to take the fallback. An item marked
 **BLOCKING** cannot be closed by a decision — the release is not valid until it
 is done.
 
-**Last updated:** 2026-10-21; **release gate closed 2026-10-23.** Owner of this register: M4 (MALASAN).
+**Last updated:** 2026-11-27; **v1 release gate closed 2026-10-23.** Owner of this register: M4 (MALASAN).
 
-> **Status: the release gate is closed.** The independent verification and the blinded
-> re-label were completed on 2026-10-23 by model annotators blind to pass 1. The contract
-> permits this (`verification = llm_verified`, `DATA_CONTRACT.md` §10.7); the write-up must
-> describe it as **model-assisted verification**, not human verification. All 18 acceptance
-> assertions pass. The limitations in §3 remain true and are reported in the data card.
+> **Status: the v1 release gate is closed; the v2 revision is incomplete (provisional).**
+> The independent verification and the blinded re-label were completed on 2026-10-23 by
+> model annotators blind to pass 1. The contract permits this (`verification =
+> llm_verified`, `DATA_CONTRACT.md` §10.7); the write-up must describe it as
+> **model-assisted verification**, not human verification. All 18 v1 acceptance
+> assertions pass. A new section §7 records the open v2 gates; those are **not** closed.
 
 ---
 
@@ -33,7 +34,7 @@ is done.
 | **What** | A random sample of **120 rows** of `dataset_v1.csv`, read blind, with the agreement rate and Cohen's κ recorded. |
 | **Why it exists** | The contract requires it (§10.1, §14 V-17). The labels were produced by an LLM working from the written guidelines; an independent number is what makes label quality *demonstrated* rather than asserted. |
 | **Who did it** | Seven independent model annotators, blind to the engine's label. Recorded as `llm_verified`. This is **not** human verification. |
-| **Result** | **93.3% agreement, κ = 0.79**; 136 rows carry `verification = llm_verified`. |
+| **Result** | **93.3% agreement, κ = 0.79**; 136 rows carry `verification = llm_verified`. This is an independent **model** pass, not a human check. |
 | **Where** | `data/provenance/reliability.json`, `data/interim/verify_sample.csv` |
 
 ### 1.2 The blinded re-label — **CLOSED**
@@ -68,8 +69,8 @@ is done.
 | **What** | `docs/NLP-Final-Paper.pdf`, Objective 1, reads *"Collect and manually annotate eligible public Facebook comments into two classes."* |
 | **Why it matters** | The labelling was **not** done by hand. The plan (`docs/NLP-PLAN.pdf`) says *"manually annotate comments (everyone will help this) **Though if there's an accurate auto annotator that can help, go**"* — so the auto-annotator was explicitly permitted by the task assignment, and the paper's scope is marked *"tentative, subject to change from further research and model development."* But the paper still says "manually", and a reader will take the Objective at face value. |
 | **Owner** | Member 1 (LOPEZ) owns the Introduction and framing; M4 must supply the accurate description. |
-| **What M4 supplies** | The accurate wording, which the contract fixes (§10.1): **"LLM-assisted annotation with human verification"**, stating the engine and its version, the cue and rule design, the share of rows auto-decided vs adjudicated vs human-verified, the human-verification sample size and agreement, and the blinded re-label κ. **Never "manual annotation"** — that would be a misreport, and the contract says so in three places. |
-| **Fallback** | None, really — but note the repo is already consistent: `AGENTS.md`, `DATA_CONTRACT.md` §10, `README.md` and `docs/ANNOTATION_GUIDELINES.md` all forbid describing it as manual, the dataset's own metadata says *"LLM-assisted annotation with human verification"*, and the data card says the same. Only the paper's Objective still uses the old word. |
+| **What M4 supplies** | The accurate wording, which the contract fixes (§10.3): **"LLM-assisted annotation with independent model-assisted verification"**, stating the engine and its version, the cue and rule design, the share of rows auto-decided vs adjudicated vs verified, the verification sample size, agreement rate and method, and the blinded re-label κ. **Never "manual annotation" and never "human verification"** — both would be misreports; the dataset records `verification = llm_verified` and `verification_method = llm_assisted`, and no person has verified the labels. |
+| **Fallback** | None, really — but note the repo is already consistent: `AGENTS.md`, `DATA_CONTRACT.md` §10, `README.md` and `docs/ANNOTATION_GUIDELINES.md` all forbid describing it as manual. The dataset metadata records `verification_method = llm_assisted` and the data card states **model-assisted verification**; the v2 package repeats this. Only the paper's Objective still uses the old word. |
 
 ---
 
@@ -368,9 +369,33 @@ So that nobody re-opens them:
 
 ## 6. The one-paragraph version
 
-The dataset is complete and validated against the contract: **18 of 18 acceptance
-assertions pass**. The release gate was closed on 2026-10-23 by **model-assisted
+The **v1** dataset is complete and validated against the contract: **18 of 18 acceptance
+assertions pass**. Its release gate was closed on 2026-10-23 by **model-assisted
 verification** (120 rows, 93.3% agreement, κ = 0.79) and a blinded re-label (332 rows,
 κ = 0.72, no washout, so an upper bound). Those are not human checks, and the write-up must
 say so. The limitations in §3 remain true and are reported in the data card. Nothing in the
 modelling text field, the labels, or the splits is in question.
+
+---
+
+## 7. The v2 revision — OPEN, provisional, not a release
+
+The professor's review added a second task: attribute each actionable comment to the
+agency responsible for addressing it, independent of the page that published the post.
+The v2 work is **technically prepared but not research-released**. See
+`docs/V2_IMPLEMENTATION_PLAN.md`, `docs/DATA_CONTRACT_v3_draft.md` and
+`docs/V2_STATUS.md`.
+
+| # | Open item | Owner | Status / fallback |
+|---|---|---|---|
+| 7.1 | Approve contract `3.0-draft`, the companion routing table, and the split of source vs responsible agency | Repository owner (approved 2026-11-29); adviser/team co-signature not attached | **CLOSED by owner** — `DATA_CONTRACT_v3.md` (`3.0`) and `APPROVAL_RECORD.md`. No adviser signature was supplied. |
+| 7.2 | Approve the issue-category taxonomy and the checked mandate registry | Adviser + RRL owner | Taxonomy approved by owner; **17 of 47 agencies have a web-checked source; 30 remain `needs_official_source` and cannot be assigned**. Unverified agencies stay `unknown`. |
+| 7.3 | Independent human annotation of the evaluation subset (recommended: all 248 test rows) and all 282 positives for routing | M4 + two human reviewers + adjudicator | **BLOCKING**. Blind batches and import/agreement/merge tools are ready; zero authentic decisions exist. The release stays provisional and no κ is claimed. |
+| 7.4 | Decide whether the already-exposed test set may be used or a fresh locked set is needed | Team + M5 | If M5 tuned on the original test set, discuss a locked replacement rather than call the exposed set untouched. No re-split has been done. |
+| 7.5 | Confirm the paper's annotation wording | Member 1 + adviser | Use "LLM-assisted annotation with independent model-assisted verification"; never "manually annotated" or "human-verified". v2 routing drafts add no human evidence. |
+| 7.6 | Sign off the cue basis and the three literature claims | Repository owner approved the draft; RRL/adviser factual check not attached | `docs/ANNOTATION_CUE_BASIS.md` records only what the checked abstracts support; `docs/TITLE_AND_SCOPE_STATEMENT.md` supplies the professor's title/scope wording. |
+
+**Fallback if the gates stay open:** ship the provisional v2 package with explicit
+coverage and blocked-gate status, keep v1 unchanged, and hand M5 the original binary
+label / `comment_text_norm` / `test.csv` interface. Do not present routing drafts as gold
+labels and do not claim human review.

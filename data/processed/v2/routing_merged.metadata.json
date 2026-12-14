@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-11-29T05:44:34.605929+00:00",
+  "n_rows": 1657,
+  "merge_status_counts": {
+    "unreviewed_draft": 1657
+  },
+  "source_decisions": "C:\\Users\\Edison\\Desktop\\nlp-data\\data\\interim\\v2\\reviewer_decisions.jsonl",
+  "draft_preserved": "data/processed/v2/routing_draft.csv (unchanged)",
+  "v1_preserved": "data/processed/dataset_v1.csv (unchanged)",
+  "gate": {
+    "human_agreed_or_adjudicated": 0
+  }
+}

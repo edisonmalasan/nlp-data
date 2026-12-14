@@ -1,0 +1,384 @@
+{
+  "dataset": "nlp-actionable-comments-v1",
+  "dataset_version": "1.0",
+  "contract_version": "2.0-draft",
+  "guideline_version": "v1.0",
+  "built_at": "2026-10-23T02:24:04.463060+00:00",
+  "class_counts": {
+    "actionable": 282,
+    "other": 1375
+  },
+  "counts_by_split": {
+    "train": 1161,
+    "dev": 248,
+    "test": 248
+  },
+  "split_seed": 42,
+  "cohens_kappa": 0.7225,
+  "verification_counts": {
+    "auto": 1521,
+    "llm_verified": 136
+  },
+  "verification_method": "llm_assisted",
+  "verification_agreement": 0.9333,
+  "verification_kappa": 0.792,
+  "verified_n": 120,
+  "verified_agreement": 0.9333,
+  "relabel_n": 332,
+  "relabel_washout_days": 0,
+  "task": {
+    "definition": "actionable = the comment identifies a concrete action the agency could be asked to take, or that the commenter proposes the agency take",
+    "labels": {
+      "1": "actionable",
+      "0": "other"
+    },
+    "positive_label": 1
+  },
+  "counts": {
+    "primary_facebook": {
+      "n_rows": 1657,
+      "actionable": 282,
+      "other": 1375,
+      "actionable_rate": 0.1702
+    },
+    "extended_all_platforms": {
+      "n_rows": 1828,
+      "actionable": 285,
+      "other": 1543,
+      "actionable_rate": 0.1559
+    }
+  },
+  "platforms": {
+    "facebook": 1657
+  },
+  "strata": {
+    "recent": 1626,
+    "invites": 31
+  },
+  "languages": {
+    "mixed": 374,
+    "fil": 755,
+    "eng": 528
+  },
+  "agencies": {
+    "n_source_accounts": 44,
+    "per_account": {
+      "BangkoSentralngPilipinas": {
+        "rows": 19,
+        "actionable": 2,
+        "other": 17
+      },
+      "CCCPhl": {
+        "rows": 4,
+        "actionable": 1,
+        "other": 3
+      },
+      "DDBgov": {
+        "rows": 8,
+        "actionable": 2,
+        "other": 6
+      },
+      "DOFPH": {
+        "rows": 6,
+        "actionable": 1,
+        "other": 5
+      },
+      "DOST.FNRI": {
+        "rows": 4,
+        "actionable": 1,
+        "other": 3
+      },
+      "DOSTASTI": {
+        "rows": 8,
+        "actionable": 0,
+        "other": 8
+      },
+      "DOSTph": {
+        "rows": 11,
+        "actionable": 1,
+        "other": 10
+      },
+      "NationalBureauofInvestigationOfficial": {
+        "rows": 9,
+        "actionable": 3,
+        "other": 6
+      },
+      "OfficeOfTheVicePresidentPH": {
+        "rows": 47,
+        "actionable": 1,
+        "other": 46
+      },
+      "OfficialLRTA": {
+        "rows": 15,
+        "actionable": 2,
+        "other": 13
+      },
+      "OfficialPDIC": {
+        "rows": 3,
+        "actionable": 0,
+        "other": 3
+      },
+      "PHIVOLCS": {
+        "rows": 15,
+        "actionable": 4,
+        "other": 11
+      },
+      "PhStockExchange": {
+        "rows": 3,
+        "actionable": 0,
+        "other": 3
+      },
+      "PhilHealthofficial": {
+        "rows": 37,
+        "actionable": 12,
+        "other": 25
+      },
+      "PhilippineNavy": {
+        "rows": 10,
+        "actionable": 1,
+        "other": 9
+      },
+      "bfp": {
+        "rows": 39,
+        "actionable": 8,
+        "other": 31
+      },
+      "birgovph": {
+        "rows": 34,
+        "actionable": 2,
+        "other": 32
+      },
+      "boiphilippines": {
+        "rows": 8,
+        "actionable": 0,
+        "other": 8
+      },
+      "civilservicegovph": {
+        "rows": 11,
+        "actionable": 0,
+        "other": 11
+      },
+      "dacentralphilippines": {
+        "rows": 33,
+        "actionable": 14,
+        "other": 19
+      },
+      "denr": {
+        "rows": 10,
+        "actionable": 1,
+        "other": 9
+      },
+      "deped": {
+        "rows": 268,
+        "actionable": 26,
+        "other": 242
+      },
+      "dilg": {
+        "rows": 151,
+        "actionable": 28,
+        "other": 123
+      },
+      "doh": {
+        "rows": 77,
+        "actionable": 4,
+        "other": 73
+      },
+      "dost_pagasa": {
+        "rows": 36,
+        "actionable": 1,
+        "other": 35
+      },
+      "dostpchrd": {
+        "rows": 18,
+        "actionable": 4,
+        "other": 14
+      },
+      "dpwh": {
+        "rows": 502,
+        "actionable": 100,
+        "other": 402
+      },
+      "dswd": {
+        "rows": 28,
+        "actionable": 6,
+        "other": 22
+      },
+      "dti": {
+        "rows": 19,
+        "actionable": 13,
+        "other": 6
+      },
+      "fdagovph": {
+        "rows": 33,
+        "actionable": 15,
+        "other": 18
+      },
+      "nationalmuseumofthephilippines": {
+        "rows": 22,
+        "actionable": 5,
+        "other": 17
+      },
+      "nationalyouthcommission": {
+        "rows": 2,
+        "actionable": 0,
+        "other": 2
+      },
+      "ndrrmc": {
+        "rows": 14,
+        "actionable": 2,
+        "other": 12
+      },
+      "nncofficial": {
+        "rows": 14,
+        "actionable": 5,
+        "other": 9
+      },
+      "nsc.gov.ph": {
+        "rows": 14,
+        "actionable": 3,
+        "other": 11
+      },
+      "officialbureauofimmigration": {
+        "rows": 16,
+        "actionable": 2,
+        "other": 14
+      },
+      "pagcor.ph": {
+        "rows": 18,
+        "actionable": 1,
+        "other": 17
+      },
+      "pcsoofficialsocialmedia": {
+        "rows": 2,
+        "actionable": 0,
+        "other": 2
+      },
+      "pidsgovph": {
+        "rows": 11,
+        "actionable": 0,
+        "other": 11
+      },
+      "piopaf": {
+        "rows": 28,
+        "actionable": 2,
+        "other": 26
+      },
+      "pnacph": {
+        "rows": 4,
+        "actionable": 0,
+        "other": 4
+      },
+      "pnagovph": {
+        "rows": 3,
+        "actionable": 2,
+        "other": 1
+      },
+      "portsauthorityph": {
+        "rows": 6,
+        "actionable": 0,
+        "other": 6
+      },
+      "professionalregulationcommission": {
+        "rows": 37,
+        "actionable": 7,
+        "other": 30
+      }
+    }
+  },
+  "posts": {
+    "n_posts": 212,
+    "largest_posts": [
+      {
+        "post_id": "fb_deped_c7adea76301e5bdc",
+        "n_comments": 209
+      },
+      {
+        "post_id": "fb_dpwh_24364576a353a509",
+        "n_comments": 204
+      },
+      {
+        "post_id": "fb_dpwh_c6df40e102162fdf",
+        "n_comments": 106
+      },
+      {
+        "post_id": "fb_dpwh_77fb0b7cb1f05e9e",
+        "n_comments": 85
+      },
+      {
+        "post_id": "fb_dilg_55360bfda32fa270",
+        "n_comments": 85
+      },
+      {
+        "post_id": "fb_dpwh_8da3cbe8f169597b",
+        "n_comments": 32
+      },
+      {
+        "post_id": "fb_dpwh_80b98a13f1a42f4f",
+        "n_comments": 30
+      },
+      {
+        "post_id": "fb_dpwh_a5eff28a3c3e499b",
+        "n_comments": 29
+      },
+      {
+        "post_id": "yt_dost_pagasa_yt_37b00d77b7cb868a",
+        "n_comments": 29
+      },
+      {
+        "post_id": "yt_dost_pagasa_yt_24fa2a0757ea9741",
+        "n_comments": 26
+      }
+    ]
+  },
+  "annotation": {
+    "annotator_id": "A1",
+    "method": "LLM-assisted annotation with independent model verification",
+    "engine": "src/annotate/auto_annotator.py",
+    "confidence_threshold": 0.85,
+    "adjudicated_rows": 1292,
+    "auto_decided_rows": 365,
+    "verified_rows": 136,
+    "human_verified_rows": 0,
+    "verification_pending": false,
+    "reliability_statistic": "Cohen's kappa, pass 1 vs blinded re-label"
+  },
+  "lineage": {
+    "n_raw_captured": 4415,
+    "n_candidate_pool": 1657,
+    "n_labeled": 1657,
+    "n_usable_final": 1657,
+    "n_excluded_by_reason": {
+      "X_LANG": 35,
+      "X_OFFICIAL": 69,
+      "X_DUP_EXACT": 2468,
+      "X_DUP_NEAR": 76,
+      "X_SPAM": 110
+    },
+    "n_excluded_total": 2758,
+    "all_platforms": {
+      "n_raw_captured": 4635,
+      "n_candidate_pool": 1828,
+      "n_excluded_total": 2807,
+      "n_excluded_by_reason": {
+        "X_OFFICIAL": 101,
+        "X_LANG": 35,
+        "X_DUP_EXACT": 2484,
+        "X_DUP_NEAR": 76,
+        "X_SPAM": 111
+      }
+    },
+    "collection_method": "browser_dom_session",
+    "collection_tool": "orca built-in browser (DOM)",
+    "raw_snapshots": "data/raw/ (gitignored, immutable)"
+  },
+  "splits": {
+    "ratios": {
+      "train": 0.7,
+      "dev": 0.15,
+      "test": 0.15
+    },
+    "grouped_by": "post_id",
+    "seed": 42,
+    "note": "the split files are authoritative; the split column is a mirror"
+  }
+}

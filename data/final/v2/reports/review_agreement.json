@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-11-29T05:44:33.379187+00:00",
+  "status": "BLOCKED_no_independent_decisions",
+  "denominator_policy": "A pair contributes only when both reviewers supplied a value for the same review_id and task; the first two reviewer IDs in sorted order are used.",
+  "actionability": {
+    "n_pairs": 0,
+    "confusion_counts_rows_true_A_cols_pred_B_labels_0_1": {
+      "TN": 0,
+      "FP": 0,
+      "FN": 0,
+      "TP": 0
+    },
+    "agreement": null,
+    "cohens_kappa": null,
+    "n_unresolved": 0,
+    "unresolved_review_ids": []
+  },
+  "routing": {
+    "n_agency_pairs": 0,
+    "agency_exact_agreement": null,
+    "n_status_pairs": 0,
+    "status_agreement": null,
+    "policy": "exact match on responsible_agency_id among rows both marked assigned"
+  },
+  "reviewer_provenance": {
+    "human_rows": 0,
+    "model_rows": 0
+  },
+  "gate": {
+    "min_two_independent_human_reviewers": false,
+    "kappa_ge_0_60": false
+  },
+  "note": "With zero imported decisions this report is a blocked gate, not an agreement result. No kappa is claimed without real decisions."
+}

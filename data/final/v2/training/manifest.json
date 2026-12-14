@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "source": "data/processed/v2/dataset_v2.csv",
+  "source_sha256": "addafed05d139bb21d0281972e3fb32645233e44a6e3d0c6aca416adf8083c6b",
+  "authoritative": false,
+  "purpose": "balanced training view; the authoritative dataset is unchanged",
+  "label_encoding": {
+    "1": "actionable",
+    "0": "other",
+    "pos_label": 1
+  },
+  "modeling_text_field": "comment_text_norm",
+  "train_natural": {
+    "rows": 8452,
+    "actionable": 1248,
+    "other": 7204,
+    "actionable_rate": 0.1477
+  },
+  "train_balanced": {
+    "rows": 2496,
+    "actionable": 1248,
+    "other": 1248,
+    "negatives_dropped": 5956,
+    "posts_kept": 347,
+    "posts_in_natural_train": 470
+  },
+  "dev_rows": 1811,
+  "test_rows": 1810,
+  "dev_test_policy": "unchanged natural prior - do not rebalance the evaluation sets",
+  "caveat": "Labels are LLM-assisted with model-assisted verification only; the independent human-review gate is still open. This package is technically ready for training, not a final research release."
+}
