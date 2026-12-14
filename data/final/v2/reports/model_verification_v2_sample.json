@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-14T20:01:40.618550+00:00",
+  "method": "model_assisted_verification",
+  "verification_method": "llm_assisted",
+  "human_verified": false,
+  "note": "Independent model reviewers, blind to the dataset labels. This is not human verification and does not change the verification column.",
+  "reviewer_files": [
+    "neg_101_200.csv",
+    "neg_1_100.csv",
+    "neg_201_300.csv",
+    "route_142_211.csv",
+    "route_1_71.csv",
+    "route_212_282.csv",
+    "route_72_141.csv",
+    "test_167_248.csv",
+    "test_1_83.csv",
+    "test_84_166.csv",
+    "thread_CARL_v2.csv",
+    "thread_KRENZ_v2.csv"
+  ],
+  "n_rows_reviewed": 300,
+  "actionability": {
+    "n": 300,
+    "agreement": 0.93,
+    "cohens_kappa": 0.86,
+    "confusion_reviewer_rows_dataset_cols": {
+      "TP": 133,
+      "FP": 4,
+      "FN": 17,
+      "TN": 146
+    },
+    "interpretation": "almost perfect"
+  },
+  "negative_audit": {
+    "n": 0,
+    "flagged_as_possible_missed_positives": 0,
+    "review_ids": [],
+    "note": "rows the dataset labels 0 that a blind reviewer labelled 1"
+  },
+  "routing": {
+    "n": 0,
+    "status_agreement": null,
+    "n_both_assigned": 0,
+    "agency_exact_agreement": null,
+    "note": "agreement with the rule draft, not accuracy: there is no gold routing label"
+  }
+}

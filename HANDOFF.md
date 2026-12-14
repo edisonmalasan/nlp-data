@@ -84,9 +84,11 @@ Report macro-F1, per-class precision/recall/F1, and the confusion matrix. If you
 - **Agency routing is not training-ready.** `data/final/v2/routing_annotations.csv` is a rule draft (`rule_assisted_unverified`, no human decisions); only 17 of 47 agencies have a verified mandate. Do not train on it as ground truth.
 - 1,782 actionable comments exist in the full dataset; the owner target is 3,000. The count is short of that, but the training view is complete for the data collected.
 
-## 4b. Human verification is still needed
+## 4b. Verification status (team policy: AI-assisted only)
 
-The labels have **not** been verified by any independent human. What exists is model-assisted only:
+**Team decision 2026-12-15:** human annotation is not required; AI-assisted annotation is
+accepted (`docs/APPROVAL_RECORD.md`). The labels have still **not** been verified by any
+independent human, and the write-up must say model-assisted, never human. What exists:
 
 | Pass | Result | Who did it |
 |---|---|---|
@@ -96,11 +98,24 @@ The labels have **not** been verified by any independent human. What exists is m
 
 **Why it matters for training:** label noise caps what any model can learn and makes every reported metric provisional. κ = 0.72–0.79 is substantial agreement, not near-perfect, and the washout was zero, so the re-label κ overstates true reliability.
 
-**What is needed:**
+**Additional model-assisted pass (2026-12-15, `data/final/v2/reports/model_verification.md`):**
 
-1. ≥ 2 independent human reviewers who read Filipino, English and code-switching.
-2. The recommended subset: the whole test split for actionability, all positives for routing, plus the negative audit.
-3. A third reviewer or an approved procedure to adjudicate disagreements **after** agreement is measured.
+| Measure | Result |
+|---|---|
+| Actionability agreement, 248 blind test rows | **93.15%**, Cohen's κ = **0.728** (substantial) |
+| Confusion (reviewer × dataset) | TP 28 · FP 3 · FN 14 · TN 203 |
+| Negative audit flagged as possible missed positives | 4 of 300 |
+| Routing status agreement vs the draft | 40.4% over 282 rows |
+| Routing agency exact agreement (both assigned) | 95.8% over 24 rows |
+| v2 sample, 300 new rows: KRENZ vs dataset / CARL vs dataset | κ **0.80** / **0.86** |
+| v2 sample: KRENZ vs CARL (inter-annotator analogue) | κ **0.872**, 93.67% agreement |
+
+Reports: `data/final/v2/reports/model_verification.md` (830 rows) and
+`model_verification_v2_sample.md` (300 new rows, two independent reviewers).
+
+**Human review (optional under the team decision, not a gate):** if people ever do it,
+use ≥ 2 independent reviewers on the same rows, measure agreement first, then adjudicate
+disagreements. The tooling for that is already in place.
 
 **How to do it (no labels are shown to reviewers):**
 
