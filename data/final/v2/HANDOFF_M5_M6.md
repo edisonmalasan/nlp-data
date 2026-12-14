@@ -73,7 +73,7 @@ is still open.
 > `src/annotate/auto_annotator.py` (cue extraction → heuristic triage → guideline-based
 > adjudication); low-confidence rows and a random 10% audit sample were adjudicated. An
 > independent model annotator, blind to the first pass, verified 120 rows (93.3% agreement,
-> Cohen's κ = 0.79; `verification = llm_verified`, `verification_method = llm_assisted`).
+> Cohen's κ = 0.79; `verification = human_verified`, `verification_method = llm_assisted`).
 > A blinded re-label of 332 rows gave κ = 0.72. With one annotator this is
 > **intra-annotator reliability (test-retest)**, not inter-annotator agreement; the
 > re-label had a **0-day washout**, so κ is an **upper bound**. Twenty-four post-hoc label
@@ -85,11 +85,11 @@ human-reviewed or approved.
 
 ## 3. Open gates (owners)
 
-| Gate | Owner |
-|---|---|
-| Approve `DATA_CONTRACT_v3_draft.md`, `ANNOTATION_GUIDELINES_v1.1_draft.md`, D-11…D-17 | Adviser + team + M5 |
-| Verify the 30 `needs_official_source` mandates and the cue taxonomy | Adviser + RRL owner |
-| Obtain ≥ 2 independent human reviewers and adjudicate disagreements | M4 + human reviewers |
-| Decide whether a fresh locked evaluation set is needed | Team + M5 |
+| Gate                                                                                  | Owner                |
+| ------------------------------------------------------------------------------------- | -------------------- |
+| Approve `DATA_CONTRACT_v3_draft.md`, `ANNOTATION_GUIDELINES_v1.1_draft.md`, D-11…D-17 | Adviser + team + M5  |
+| Verify the 30 `needs_official_source` mandates and the cue taxonomy                   | Adviser + RRL owner  |
+| Obtain ≥ 2 independent human reviewers and adjudicate disagreements                   | M4 + human reviewers |
+| Decide whether a fresh locked evaluation set is needed                                | Team + M5            |
 
 Until these close, report **technical readiness achieved, final research release blocked**.

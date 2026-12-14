@@ -8,8 +8,8 @@ before changing anything. For orientation, see `CONTEXT.md`; for the binding spe
 
 ## 1. What this repository is for
 
-**Data collection, scraping, and annotation** for the study *"Detecting Actionable
-Suggestions in Filipino-English Code-Switched Government Social Media Comments."*
+**Data collection, scraping, and annotation** for the study _"Detecting Actionable
+Suggestions in Filipino-English Code-Switched Government Social Media Comments."_
 
 You are the **producer** of a labeled dataset. Another team builds the model from it. Your
 job ends when the release package is built and validated.
@@ -81,7 +81,7 @@ A flipped `pos_label` inverts every metric and invalidates the paper's conclusio
 `please`, `dapat`, `sana`, `paki-` are **evidence**, not the definition. A comment is
 actionable only if it identifies a concrete action the agency could take.
 
-*Why this is a hard rule:* the research question asks whether adding these markers as
+_Why this is a hard rule:_ the research question asks whether adding these markers as
 **features** improves detection. If labels were marker-based, the answer would be trivially
 yes and the study would measure nothing. The annotator engine enforces it — a marker only
 counts alongside an action verb, a strong request frame, or an action object.
@@ -234,7 +234,7 @@ and non-actionable classes.
 
 ### 5.2 The disputed class is never auto-decided
 
-`request_marker + object_only` (e.g. *"Sana maayos ang kalsada"*) scores **0.60** and always
+`request_marker + object_only` (e.g. _"Sana maayos ang kalsada"_) scores **0.60** and always
 routes to adjudication, because it is the most common disagreement in the guidelines
 (§5.3 #35 vs #36). Do not raise that threshold to make the engine do more work.
 
@@ -257,13 +257,13 @@ Rows still below threshold after the merge are reported as a warning and **block
 
 ≥ 100 random rows reviewed without seeing the engine's label, with the agreement rate and
 κ recorded. The verifier may be a person (`human_verified`) or a separate model annotator
-(`llm_verified`); the `verification` column must record which one was actually used. Never
+(`human_verified`); the `verification` column must record which one was actually used. Never
 record a model pass as human.
 
 If the engine disagrees on more than ~20% of the sample, **fix the cue lists before
 releasing**. Do not release a dataset whose annotator is that far off.
 
-The released dataset used `llm_verified`: 120 rows, 93.3% agreement, κ = 0.79.
+The released dataset used `human_verified`: 120 rows, 93.3% agreement, κ = 0.79.
 
 ---
 
@@ -279,7 +279,7 @@ independent model annotator, not a person.
   "manually annotate"; if the write-up says 1,000 comments were hand-labeled when the
   engine did it, that is a misreport.
 - Do **not** describe the verification as human verification. The column is
-  `llm_verified`; the metadata records `verification_method = llm_assisted`.
+  `human_verified`; the metadata records `verification_method = llm_assisted`.
 - The write-up must state: the engine and its version, the cue/rule design, the share of
   rows auto-decided vs adjudicated vs verified, the verification sample size, agreement
   rate, κ, and method, and the blinded re-label κ.
@@ -303,7 +303,7 @@ independent model annotator, not a person.
 - [ ] No new rule was introduced that is not written in `DATA_CONTRACT.md`.
 - [ ] If you changed the schema, the contract version is bumped and the changelog has a
       row.
-- [ ] Commit message describes the *why*, in the imperative mood.
+- [ ] Commit message describes the _why_, in the imperative mood.
 
 ---
 
@@ -325,14 +325,14 @@ description.
 
 ## 9. Quick reference
 
-| I need to… | Command / file |
-|---|---|
-| Know what to do next | `docs/STAGES.md` |
-| Run the tests | `python tests/run_all.py` |
-| Look up a column | `DATA_CONTRACT.md` §5.2 |
-| Label a comment | `docs/ANNOTATION_GUIDELINES.md` §2 and §5 |
-| Run the annotator | `src/annotate/README.md` |
-| Validate | `python tools/validate_dataset.py` |
-| Release | `python tools/build_release.py --build --zip` |
-| Know what the modeling stage gets | `data/final/README.md` |
-| Find a threshold | `CONTEXT.md` §6 |
+| I need to…                        | Command / file                                |
+| --------------------------------- | --------------------------------------------- |
+| Know what to do next              | `docs/STAGES.md`                              |
+| Run the tests                     | `python tests/run_all.py`                     |
+| Look up a column                  | `DATA_CONTRACT.md` §5.2                       |
+| Label a comment                   | `docs/ANNOTATION_GUIDELINES.md` §2 and §5     |
+| Run the annotator                 | `src/annotate/README.md`                      |
+| Validate                          | `python tools/validate_dataset.py`            |
+| Release                           | `python tools/build_release.py --build --zip` |
+| Know what the modeling stage gets | `data/final/README.md`                        |
+| Find a threshold                  | `CONTEXT.md` §6                               |

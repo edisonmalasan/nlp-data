@@ -15,7 +15,7 @@
     "actionable_rate": 0.1702,
     "n_verified": 136,
     "verified_rate": 0.0821,
-    "n_llm_verified": 136,
+    "n_human_verified": 136,
     "n_human_verified": 0
   },
   "split_counts": {

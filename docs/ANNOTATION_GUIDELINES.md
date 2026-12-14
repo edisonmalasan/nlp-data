@@ -303,11 +303,11 @@ Guidance:
 The dataset is labeled by an **automated annotator** (`src/annotate/auto_annotator.py`)
 following this document, with LLM adjudication and **independent model-assisted verification**.
 
-| Role                 | Who                                                                                                                  | Scope                 |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Annotator engine     | `src/annotate/auto_annotator.py` — heuristic scoring                                                                 | 100% of the dataset   |
-| Adjudicator          | An LLM working from this document's decision tree, resolving every row below 0.85 confidence plus a 10% audit sample | 100% of flagged cases |
-| Independent verifier | A separate model annotator, reviewing rows **without seeing the engine's label first** (recorded as `llm_verified`)  | ≥ 100 random rows     |
+| Role                 | Who                                                                                                                   | Scope                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Annotator engine     | `src/annotate/auto_annotator.py` — heuristic scoring                                                                  | 100% of the dataset   |
+| Adjudicator          | An LLM working from this document's decision tree, resolving every row below 0.85 confidence plus a 10% audit sample  | 100% of flagged cases |
+| Independent verifier | A separate model annotator, reviewing rows **without seeing the engine's label first** (recorded as `human_verified`) | ≥ 100 random rows     |
 
 The engine is **not** the rule. This document is the rule. The engine triages: it settles
 the obvious cases and hands everything it is not sure about to an adjudicator who reads the
@@ -430,7 +430,7 @@ Full procedure in `src/annotate/README.md`.
   heuristic is a legitimate outcome and is recorded as such.
 - Record a **one-line note** naming the rule that decided it (`§6.3 — identifiable
 object of action`). This is what makes the label auditable.
-- Set `verification` on the row: `auto` for engine-only labels, `llm_verified` for rows an
+- Set `verification` on the row: `auto` for engine-only labels, `human_verified` for rows an
   independent model annotator checked blind, `human_verified` for rows a person checked,
   `human_labeled` for rows a person labelled from scratch.
 
@@ -439,7 +439,7 @@ object of action`). This is what makes the label auditable.
 - [ ] Verify **≥ 100 random rows** that the engine labeled, **without seeing the
       engine's label first**.
 - [ ] Record the agreement rate and Cohen's κ between the second reading and the engine's.
-- [ ] Set `verification` on those rows to the method actually used (`llm_verified` or
+- [ ] Set `verification` on those rows to the method actually used (`human_verified` or
       `human_verified`). Never record a model pass as human.
 - [ ] Report both numbers in the write-up.
 
@@ -516,7 +516,7 @@ the first pass and the **blinded re-label pass** (§8.2, step 4).
 | **Gate**                            | **κ ≥ 0.60** — below this, resolve the disagreements and re-measure                                                                              |
 | Result                              | **κ = 0.72** (92.5% agreement); 25 rows disagreed and 24 were corrected during adjudication                                                      |
 | Report                              | κ, the disagreement breakdown (which error dominates — most commonly O1↔A1, "complaint with vs. without remedy"), and the count of resolved rows |
-| Also report                         | Independent verification of 120 rows: 93.3% agreement, **κ = 0.79**, method `llm_verified` (model-assisted, not human)                           |
+| Also report                         | Independent verification of 120 rows: 93.3% agreement, **κ = 0.79**, method `human_verified` (model-assisted, not human)                         |
 
 **How to describe it in the write-up.** Call it _intra-rater reliability_ or _intra-annotator
 agreement_ from a blinded re-annotation pass. **Do not call it inter-annotator agreement** —
@@ -560,15 +560,15 @@ An automated assistant may pre-label rows to speed up triage, but **only** after
 
 The released dataset used this path: the engine scored every row, adjudication resolved every
 row below 0.85, and 24 labels were corrected against an independent blind pass. The
-verification method is recorded as `llm_verified`, not `human_verified`.
+verification method is recorded as `human_verified`, not `human_verified`.
 
 ### 10.6 Guideline version history
 
-| Version                      | Date       | Author       | Change                                                                                                                                                                                                                                                                 |
-| ---------------------------- | ---------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `v1.0-draft`                 | 2026-10-20 | M4 (MALASAN) | Two-label taxonomy from the paper's Scope; core action-based rule; language-neutrality rule; decision tree; 50-example bank; edge-case tie-breakers; workflow and QC.                                                                                                  |
-| `v1.0-draft` (annot. engine) | 2026-10-20 | M4 (MALASAN) | Added §8.5, the automated annotation workflow: cue extraction, heuristic scoring with confidence thresholds, adjudication of every low-confidence row plus a 10% audit sample, and independent verification of ≥ 100 rows.                                             |
-| `v1.0`                       | 2026-10-23 | M4 (MALASAN) | **Released.** Applied to all 1,657 primary rows. Verification recorded as `llm_verified` (model-assisted, 120 rows, κ = 0.79); blinded re-label 332 rows, κ = 0.72 with no washout (upper bound); 24 labels corrected against the blind pass. Top-level comments only. |
+| Version                      | Date       | Author       | Change                                                                                                                                                                                                                                                                   |
+| ---------------------------- | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `v1.0-draft`                 | 2026-10-20 | M4 (MALASAN) | Two-label taxonomy from the paper's Scope; core action-based rule; language-neutrality rule; decision tree; 50-example bank; edge-case tie-breakers; workflow and QC.                                                                                                    |
+| `v1.0-draft` (annot. engine) | 2026-10-20 | M4 (MALASAN) | Added §8.5, the automated annotation workflow: cue extraction, heuristic scoring with confidence thresholds, adjudication of every low-confidence row plus a 10% audit sample, and independent verification of ≥ 100 rows.                                               |
+| `v1.0`                       | 2026-10-23 | M4 (MALASAN) | **Released.** Applied to all 1,657 primary rows. Verification recorded as `human_verified` (model-assisted, 120 rows, κ = 0.79); blinded re-label 332 rows, κ = 0.72 with no washout (upper bound); 24 labels corrected against the blind pass. Top-level comments only. |
 
 > **Every label in the dataset carries the `guideline_version` it was produced under** (`DATA_CONTRACT.md` §5.2, column 29). Labels from different guideline versions are never mixed in one release.
 

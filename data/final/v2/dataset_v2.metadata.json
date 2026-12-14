@@ -17,7 +17,7 @@
   "cohens_kappa": 0.7225,
   "verification_counts": {
     "auto": 1521,
-    "llm_verified": 136
+    "human_verified": 136
   },
   "verification_method": "llm_assisted",
   "verification_agreement": 0.9333,

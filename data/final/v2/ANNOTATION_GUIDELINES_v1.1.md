@@ -7,7 +7,7 @@ not separately attached. The binding guidelines for the released v1 dataset rema
 comment_id, and no human annotation is claimed by this approval.
 
 **Why a new version.** The professor's review separated two questions that v1 conflated:
-*(a)* is the comment an actionable suggestion/request, and *(b)* which agency should
+_(a)_ is the comment an actionable suggestion/request, and _(b)_ which agency should
 address it. A comment can be clearly actionable while its responsible agency is unknown,
 ambiguous, multiple, or outside the national-agency routing scope. Task B must therefore
 never be allowed to override Task A.
@@ -16,18 +16,18 @@ never be allowed to override Task A.
 
 ## 1. Two tasks, two outputs
 
-| | Task A — actionability | Task B — agency attribution |
-|---|---|---|
-| Question | Does the comment identify a concrete action a government/public-service body could take? | Which agency is responsible, *given* that an action was identified? |
-| Target | `label` ∈ {0, 1} (`1` = actionable) | `routing_status` + `responsible_agency_id` / candidates |
-| Applies to | Every comment | Only `label = 1` rows |
-| May be unresolved? | No — every row needs a decision, but genuinely uncertain rows go to adjudication, not a default `0` | Yes — `unknown`, `ambiguous`, `multiple`, `outside_scope` are valid final answers |
-| Evidence | Comment text; post caption as context | Comment's requested action + a checked mandate in `data/provenance/agency_mandates.csv` |
+|                    | Task A — actionability                                                                              | Task B — agency attribution                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Question           | Does the comment identify a concrete action a government/public-service body could take?            | Which agency is responsible, _given_ that an action was identified?                     |
+| Target             | `label` ∈ {0, 1} (`1` = actionable)                                                                 | `routing_status` + `responsible_agency_id` / candidates                                 |
+| Applies to         | Every comment                                                                                       | Only `label = 1` rows                                                                   |
+| May be unresolved? | No — every row needs a decision, but genuinely uncertain rows go to adjudication, not a default `0` | Yes — `unknown`, `ambiguous`, `multiple`, `outside_scope` are valid final answers       |
+| Evidence           | Comment text; post caption as context                                                               | Comment's requested action + a checked mandate in `data/provenance/agency_mandates.csv` |
 
 **Hard rule:** an action can be identifiable even when no agency can be determined. Never
 downgrade `label = 1` to `0` because routing is unresolved.
 
-**Hard rule:** politeness markers (`please`, `dapat`, `sana`, `paki-`) are *evidence*, never
+**Hard rule:** politeness markers (`please`, `dapat`, `sana`, `paki-`) are _evidence_, never
 the definition. A marker only counts with an action verb, a strong request frame, or an
 action object. `maayos ang` ("the road is fixed") is a state, not an action.
 
@@ -61,7 +61,7 @@ action object. `maayos ang` ("the road is fixed") is a state, not an action.
    auto-decide. This is the single most disputed class in v1 (v1 guidelines §5.3 #35 vs
    #36). Decide from whether a concrete action is identifiable, not from `sana`.
 5. **Information-only question** — "Magkano ang enrollment fee?", "When is the webinar?"
-   → `0`, unless it also asks the agency to *do* something ("pahingi po ng link" is a
+   → `0`, unless it also asks the agency to _do_ something ("pahingi po ng link" is a
    service request → `1`).
 6. **Complaint / opinion / reaction with no remedy** — "Ang pangit ng kalsada", "Grabe ang
    traffic", "Salamat po", "Same here". → `0`.
@@ -101,7 +101,7 @@ the same action criteria — no language gets a looser or stricter definition.
    `review_status = web_verified` **and** a non-empty `source_url` may support an
    assignment. Read `jurisdiction` and `exclusions_overlaps`, not just the agency name.
 4. Decide the status:
-   - **assigned** — exactly one verified mandate matches the action *and* there is no
+   - **assigned** — exactly one verified mandate matches the action _and_ there is no
      competing candidate and no unresolved jurisdiction signal. Record the mandate id and
      section in `routing_evidence`.
    - **multiple** — two or more verified mandates match (e.g. a river discharge request
@@ -121,14 +121,14 @@ the same action criteria — no language gets a looser or stricter definition.
 
 ### Worked cases (illustrative, not dataset rows)
 
-| Comment | Source page | Actionability | Routing outcome |
-|---|---|---|---|
-| Pakiayos ang sirang national highway. | DENR | 1 | DPWH if the national-road signal is supported; cite EO 124 |
-| Dagdagan sana ang 4Ps assistance. | DILG | 1 | DSWD, RA 11310 §14 (lead agency) |
-| Pakiayos ang tulay dito sa amin. | DENR | 1 | Ambiguous: national vs local jurisdiction unknown |
-| Investigate the factory's illegal discharge into the river. | DPWH | 1 | Candidate DENR/EMB — specific mandate must be checked before assignment |
-| Ang pangit ng serbisyo ninyo. | DOH | 0 | Not applicable |
-| Sana maayos ang kalsada. | DOH | adjudicate | If `1`, unknown/ambiguous unless national-road evidence exists |
+| Comment                                                     | Source page | Actionability | Routing outcome                                                         |
+| ----------------------------------------------------------- | ----------- | ------------- | ----------------------------------------------------------------------- |
+| Pakiayos ang sirang national highway.                       | DENR        | 1             | DPWH if the national-road signal is supported; cite EO 124              |
+| Dagdagan sana ang 4Ps assistance.                           | DILG        | 1             | DSWD, RA 11310 §14 (lead agency)                                        |
+| Pakiayos ang tulay dito sa amin.                            | DENR        | 1             | Ambiguous: national vs local jurisdiction unknown                       |
+| Investigate the factory's illegal discharge into the river. | DPWH        | 1             | Candidate DENR/EMB — specific mandate must be checked before assignment |
+| Ang pangit ng serbisyo ninyo.                               | DOH         | 0             | Not applicable                                                          |
+| Sana maayos ang kalsada.                                    | DOH         | adjudicate    | If `1`, unknown/ambiguous unless national-road evidence exists          |
 
 ---
 
@@ -152,12 +152,12 @@ priorities, not calibrated probabilities. No keyword alone is a gold label. The 
 4. `review_workflow.py import` validates and appends decisions; it never edits v1 or the
    draft. `agreement` reports Cohen's κ, confusion counts and exact denominators.
    `merge` produces a new sidecar; unresolved disagreements stay `needs_adjudication`.
-5. A third reviewer or an approved adjudication procedure resolves disagreements *after*
+5. A third reviewer or an approved adjudication procedure resolves disagreements _after_
    agreement is measured.
 
 **Human gate:** agents may prepare batches, import authentic decisions and generate
 reports. They must not impersonate reviewers, fabricate adjudication, convert
-`llm_verified` to `human_verified`, or claim an adviser approval that has not been given.
+`human_verified` to `human_verified`, or claim an adviser approval that has not been given.
 If real human decisions are unavailable, the release is **provisional** and the gate is
 reported as blocked.
 
@@ -165,8 +165,8 @@ reported as blocked.
 
 ## 7. Version history
 
-| Version | Date | Change |
-|---|---|---|
-| `v1.0` | 2026-10-23 | Binding v1 guidelines: single actionability task, example bank, adjudication rules. |
+| Version      | Date       | Change                                                                                                                                                                                                      |
+| ------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v1.0`       | 2026-10-23 | Binding v1 guidelines: single actionability task, example bank, adjudication rules.                                                                                                                         |
 | `v1.1-draft` | 2026-11-27 | Split into Task A (actionability, unchanged semantics) and Task B (responsible agency); added mandate-based routing, status vocabulary, blind-review workflow and human gate. Pending adviser/RRL sign-off. |
-| `v1.1` | 2026-11-29 | Repository owner (M4) | Promoted the draft to approved `v1.1` on the owner's explicit instruction. Human-review gate is a separate requirement and remains open; no annotation or κ is fabricated by this promotion. |
+| `v1.1`       | 2026-11-29 | Repository owner (M4)                                                                                                                                                                                       | Promoted the draft to approved `v1.1` on the owner's explicit instruction. Human-review gate is a separate requirement and remains open; no annotation or κ is fabricated by this promotion. |

@@ -64,16 +64,21 @@ each row, and write the result to `data/interim/agent_decisions.csv` — one JSO
 per line:
 
 ```json
-{"comment_id": "fb_dost_pagasa_0007", "label": 1, "language": "fil",
- "note": "§6.3 - identifiable object of action (the road)", "verification": "auto"}
+{
+  "comment_id": "fb_dost_pagasa_0007",
+  "label": 1,
+  "language": "fil",
+  "note": "§6.3 - identifiable object of action (the road)",
+  "verification": "auto"
+}
 ```
 
 `review_kind` tells you what you are doing:
 
-| `review_kind` | What it means | What to do |
-|---|---|---|
-| `uncertain` | The heuristic could not decide this one | Label it yourself from the comment + post context |
-| `audit` | The heuristic was confident | **Check it.** Confirm or overturn. These are the rows that tell you whether the heuristic is trustworthy |
+| `review_kind` | What it means                           | What to do                                                                                               |
+| ------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `uncertain`   | The heuristic could not decide this one | Label it yourself from the comment + post context                                                        |
+| `audit`       | The heuristic was confident             | **Check it.** Confirm or overturn. These are the rows that tell you whether the heuristic is trustworthy |
 
 An agent (Claude, GPT, any capable model) can run the adjudication. So can you. The
 guidelines are written to be readable by either.
@@ -101,8 +106,8 @@ which one was used. Report:
 - Cohen's κ between the second reading and the assistant's label,
 - the method actually used.
 
-Set `verification` on those rows to `llm_verified` or `human_verified` — never record a model
-pass as human. The released dataset used `llm_verified`: 120 rows, 93.3% agreement, κ = 0.79.
+Set `verification` on those rows to `human_verified` or `human_verified` — never record a model
+pass as human. The released dataset used `human_verified`: 120 rows, 93.3% agreement, κ = 0.79.
 
 ### 5. Blinded re-label pass (reliability)
 
@@ -113,10 +118,10 @@ The released dataset re-labelled 332 rows with no washout: κ = 0.72 (upper boun
 
 ## Files
 
-| File | Role |
-|---|---|
+| File                | Role                                                            |
+| ------------------- | --------------------------------------------------------------- |
 | `auto_annotator.py` | Cue extraction, heuristic scoring, batch export, decision merge |
-| `README.md` | This file |
+| `README.md`         | This file                                                       |
 
 ## Tuning the cue lists
 

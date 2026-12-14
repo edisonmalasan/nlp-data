@@ -12,10 +12,10 @@ model or a workflow.
 
 Binary classification of Philippine government Facebook comments:
 
-| Value | Meaning |
-|---|---|
+| Value       | Meaning                                                                                |
+| ----------- | -------------------------------------------------------------------------------------- |
 | `label = 1` | **actionable** — the comment identifies a concrete action a government body could take |
-| `label = 0` | **other** — everything else |
+| `label = 0` | **other** — everything else                                                            |
 
 `1` is the positive class, and the project's metrics use `pos_label=1`. A flipped
 `pos_label` inverts every reported metric.
@@ -24,12 +24,12 @@ Binary classification of Philippine government Facebook comments:
 
 All under `data/final/v2/training/`, counts verified 2026-12-15:
 
-| File | Rows | Actionable | Other | Description |
-|---|---:|---:|---:|---|
-| `train_balanced.csv` | 2,496 | 1,248 | 1,248 | every train positive plus an equal number of train negatives (seed 42) |
-| `train_natural.csv` | 8,452 | 1,248 | 7,204 | the unmodified training split |
-| `dev.csv` | 1,811 | 267 | 1,544 | development split, natural prior |
-| `test.csv` | 1,810 | 267 | 1,543 | held-out split, natural prior |
+| File                 |  Rows | Actionable | Other | Description                                                            |
+| -------------------- | ----: | ---------: | ----: | ---------------------------------------------------------------------- |
+| `train_balanced.csv` | 2,496 |      1,248 | 1,248 | every train positive plus an equal number of train negatives (seed 42) |
+| `train_natural.csv`  | 8,452 |      1,248 | 7,204 | the unmodified training split                                          |
+| `dev.csv`            | 1,811 |        267 | 1,544 | development split, natural prior                                       |
+| `test.csv`           | 1,810 |        267 | 1,543 | held-out split, natural prior                                          |
 
 - The modeling text field is `comment_text_norm`. `post_text` and `context_text_norm` are
   annotation context only and are not part of the primary feature space.
@@ -54,18 +54,18 @@ X_train, y_train = train["comment_text_norm"], train["label"]
 Measured 2026-12-15 from `data/processed/v2/dataset_v2.csv` (splits in
 `data/processed/v2/splits/`):
 
-| Property | Value |
-|---|---|
-| Rows | 12,073 (v1's 1,657 preserved byte-for-byte, plus new rows) |
-| Columns | 34, the contract schema (`DATA_CONTRACT.md` §5.2) |
-| Label 1 / 0 | 1,782 / 10,291 (14.8% actionable) |
-| Platforms | Facebook only in the primary file; YouTube/X are the separate extension `dataset_v2_ext.csv` |
-| Source pages / agency ids | 50 / 50 (original frame plus owner-approved widened official pages) |
-| Distinct posts | 1,160 |
-| Languages (fil / eng / mixed) | 4,914 / 2,933 / 4,226 |
-| Sampling strata (recent / invites) | 11,860 / 213 |
-| Rows without a post caption | 1,461 |
-| `verification` values | `auto` 11,937 · `llm_verified` 136 · `human_*` 0 |
+| Property                           | Value                                                                                        |
+| ---------------------------------- | -------------------------------------------------------------------------------------------- |
+| Rows                               | 12,073 (v1's 1,657 preserved byte-for-byte, plus new rows)                                   |
+| Columns                            | 34, the contract schema (`DATA_CONTRACT.md` §5.2)                                            |
+| Label 1 / 0                        | 1,782 / 10,291 (14.8% actionable)                                                            |
+| Platforms                          | Facebook only in the primary file; YouTube/X are the separate extension `dataset_v2_ext.csv` |
+| Source pages / agency ids          | 50 / 50 (original frame plus owner-approved widened official pages)                          |
+| Distinct posts                     | 1,160                                                                                        |
+| Languages (fil / eng / mixed)      | 4,914 / 2,933 / 4,226                                                                        |
+| Sampling strata (recent / invites) | 11,860 / 213                                                                                 |
+| Rows without a post caption        | 1,461                                                                                        |
+| `verification` values              | `auto` 11,937 · `human_verified` 136 · `human_*` 0                                           |
 
 - **Collection:** public comments read from the rendered DOM in a signed-in browser
   session, one driver at a time. Raw captures are immutable in `data/raw/` (gitignored).
@@ -83,32 +83,32 @@ Measured 2026-12-15 from `data/processed/v2/dataset_v2.csv` (splits in
 
 No person has verified these labels. Everything below is model-assisted.
 
-| Pass | Result | Reviewer |
-|---|---|---|
-| Independent verification (v1) | 120 rows, 93.3% agreement, Cohen's κ = 0.79 | independent model annotator, blind |
-| Blinded re-label (v1) | 332 rows, κ = 0.72, 0-day washout (an upper bound) | model annotator, blind |
-| Human review | none | `verification` has 0 `human_verified` / `human_labeled` rows |
+| Pass                          | Result                                             | Reviewer                                                     |
+| ----------------------------- | -------------------------------------------------- | ------------------------------------------------------------ |
+| Independent verification (v1) | 120 rows, 93.3% agreement, Cohen's κ = 0.79        | independent model annotator, blind                           |
+| Blinded re-label (v1)         | 332 rows, κ = 0.72, 0-day washout (an upper bound) | model annotator, blind                                       |
+| Human review                  | none                                               | `verification` has 0 `human_verified` / `human_labeled` rows |
 
 **Independent model verification (2026-12-15)** — ten blind model reviewers over the
 prepared review batches, joined against the dataset through the admin id map
 (`tools/model_verification.py`):
 
-| Measure | Result |
-|---|---|
-| Actionability, 248 held-out test rows | agreement **93.15%**, Cohen's κ = **0.728** (substantial) |
-| Confusion (reviewer × dataset) | TP 28 · FP 3 · FN 14 · TN 203 |
-| Negative audit, 300 rows | **4** flagged as possible missed positives |
-| Routing status agreement vs the rule draft | 40.4% over 282 rows |
-| Routing agency exact agreement, both assigned | 95.8% over 24 rows |
+| Measure                                       | Result                                                    |
+| --------------------------------------------- | --------------------------------------------------------- |
+| Actionability, 248 held-out test rows         | agreement **93.15%**, Cohen's κ = **0.728** (substantial) |
+| Confusion (reviewer × dataset)                | TP 28 · FP 3 · FN 14 · TN 203                             |
+| Negative audit, 300 rows                      | **4** flagged as possible missed positives                |
+| Routing status agreement vs the rule draft    | 40.4% over 282 rows                                       |
+| Routing agency exact agreement, both assigned | 95.8% over 24 rows                                        |
 
 **300-row blind sample of the new v2 rows** (150 positives + 150 negatives, seed 42),
 reviewed independently by two member threads:
 
-| Comparison | n | Agreement | Cohen's κ |
-|---|---:|---:|---:|
-| KRENZ vs dataset labels | 300 | 90.0% | **0.80** |
-| CARL vs dataset labels | 300 | 93.0% | **0.86** |
-| KRENZ vs CARL (inter-annotator analogue) | 300 | 93.67% | **0.872** |
+| Comparison                               |   n | Agreement | Cohen's κ |
+| ---------------------------------------- | --: | --------: | --------: |
+| KRENZ vs dataset labels                  | 300 |     90.0% |  **0.80** |
+| CARL vs dataset labels                   | 300 |     93.0% |  **0.86** |
+| KRENZ vs CARL (inter-annotator analogue) | 300 |    93.67% | **0.872** |
 
 Reports: `data/final/v2/reports/model_verification.md` and
 `model_verification_v2_sample.md`.

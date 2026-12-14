@@ -23,28 +23,28 @@ Facebook-only primary, 1,657 rows.
 
 ## 2. Technical readiness — implemented, with evidence
 
-| Workstream | Delivered | Evidence |
-|---|---|---|
-| A — contract/method | `docs/DATA_CONTRACT_v3_draft.md`, `docs/V2_IMPLEMENTATION_PLAN.md`; companion-table design keeps the 34-column v1 schema intact; D-11…D-17 open | `tools/validate_v2.py` V2-02, V2-10 |
-| B — mandate registry | `data/provenance/agency_mandates.csv` (47 rows; 17 `web_verified` from checked Lawphil sources, 30 `needs_official_source` with empty URL), generator + README; `docs/ROUTING_SCOPE_CANDIDATES.md` lists unapproved non-collection candidates as non-assignable | `tools/build_mandate_registry.py`; `tests/test_v2.py::test_mandates` |
-| C — guidelines/cues | `docs/ANNOTATION_GUIDELINES_v1.1_draft.md` (Task A / Task B), `docs/ANNOTATION_CUE_BASIS.md` with three ACL citations checked against their abstracts; train/dev-only cue examples | `docs/ANNOTATION_CUE_BASIS.md` §3, §5; `tools/cue_examples.py` (0 test ids) |
-| D — modular review | `src/annotate/routing.py`, `src/annotate/review_workflow.py` (export/import/agreement/merge/adjudication), `tools/negative_audit.py` (all 1,375 negatives screened; 96 flagged, 9 high priority); deterministic drafts, blind exports, validation of imported decisions | `tests/test_v2.py::test_route_examples`, `test_import_validation`, `test_kappa`, `test_merge_preserves_sources`, `test_negative_audit_is_triage` |
-| E — collection audit | `tools/collection_audit.py` → `docs/COLLECTION_AUDIT.md` + JSON; unusual non-department institutions checked individually; stale `PENDING-RESOLUTION.md` verification wording fixed; stale `dataset_report.json` reported as stale, not hand-edited | regenerated artifacts; §3–§4 of the audit |
-| F — validation/tests | `tools/validate_v2.py` (14 checks), `tests/test_v2.py` registered in `tests/run_all.py` | `python tests/run_all.py` → **ALL TESTS PASSED**; v1 `python tools/validate_dataset.py` → **18 checks, 0 errors** |
-| G — package/handoff | `data/final/v2/` with primary + extension datasets, splits, routing sidecars, mandate/source registries, guidelines, cue basis, audits, blind batches, data card, manifest/checksums, handoff README; `docs/V2_WORKSTREAM_LOG.md`, `docs/V2_FINAL_REPORT.md` | `tools/build_v2_release.py --build`; validator V2-11, V2-13 |
-| E (privacy) — published-artifact audit | `tools/privacy_audit.py` → `docs/PRIVACY_AUDIT.md` + JSON; read-only, no deletions | hits confined to verbatim L0 fields; L1 normalized text clean; remediation needs owner approval |
-| E (collection) — coverage-gap proposal | `docs/SUPPLEMENTARY_COLLECTION_PROPOSAL.md` — sampled, permission-gated, **not executed** despite browser availability | no new scraping without adviser sign-off; v1 remains untouched |
+| Workstream                             | Delivered                                                                                                                                                                                                                                                               | Evidence                                                                                                                                         |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A — contract/method                    | `docs/DATA_CONTRACT_v3_draft.md`, `docs/V2_IMPLEMENTATION_PLAN.md`; companion-table design keeps the 34-column v1 schema intact; D-11…D-17 open                                                                                                                         | `tools/validate_v2.py` V2-02, V2-10                                                                                                              |
+| B — mandate registry                   | `data/provenance/agency_mandates.csv` (47 rows; 17 `web_verified` from checked Lawphil sources, 30 `needs_official_source` with empty URL), generator + README; `docs/ROUTING_SCOPE_CANDIDATES.md` lists unapproved non-collection candidates as non-assignable         | `tools/build_mandate_registry.py`; `tests/test_v2.py::test_mandates`                                                                             |
+| C — guidelines/cues                    | `docs/ANNOTATION_GUIDELINES_v1.1_draft.md` (Task A / Task B), `docs/ANNOTATION_CUE_BASIS.md` with three ACL citations checked against their abstracts; train/dev-only cue examples                                                                                      | `docs/ANNOTATION_CUE_BASIS.md` §3, §5; `tools/cue_examples.py` (0 test ids)                                                                      |
+| D — modular review                     | `src/annotate/routing.py`, `src/annotate/review_workflow.py` (export/import/agreement/merge/adjudication), `tools/negative_audit.py` (all 1,375 negatives screened; 96 flagged, 9 high priority); deterministic drafts, blind exports, validation of imported decisions | `tests/test_v2.py::test_route_examples`, `test_import_validation`, `test_kappa`, `test_merge_preserves_sources`, `test_negative_audit_is_triage` |
+| E — collection audit                   | `tools/collection_audit.py` → `docs/COLLECTION_AUDIT.md` + JSON; unusual non-department institutions checked individually; stale `PENDING-RESOLUTION.md` verification wording fixed; stale `dataset_report.json` reported as stale, not hand-edited                     | regenerated artifacts; §3–§4 of the audit                                                                                                        |
+| F — validation/tests                   | `tools/validate_v2.py` (14 checks), `tests/test_v2.py` registered in `tests/run_all.py`                                                                                                                                                                                 | `python tests/run_all.py` → **ALL TESTS PASSED**; v1 `python tools/validate_dataset.py` → **18 checks, 0 errors**                                |
+| G — package/handoff                    | `data/final/v2/` with primary + extension datasets, splits, routing sidecars, mandate/source registries, guidelines, cue basis, audits, blind batches, data card, manifest/checksums, handoff README; `docs/V2_WORKSTREAM_LOG.md`, `docs/V2_FINAL_REPORT.md`            | `tools/build_v2_release.py --build`; validator V2-11, V2-13                                                                                      |
+| E (privacy) — published-artifact audit | `tools/privacy_audit.py` → `docs/PRIVACY_AUDIT.md` + JSON; read-only, no deletions                                                                                                                                                                                      | hits confined to verbatim L0 fields; L1 normalized text clean; remediation needs owner approval                                                  |
+| E (collection) — coverage-gap proposal | `docs/SUPPLEMENTARY_COLLECTION_PROPOSAL.md` — sampled, permission-gated, **not executed** despite browser availability                                                                                                                                                  | no new scraping without adviser sign-off; v1 remains untouched                                                                                   |
 
 ### Before / after (actually measured)
 
-| Measure | v1 baseline | v2 package |
-|---|---|---|
-| Primary rows / labels | 1,657 / 282 actionable | unchanged |
-| Splits | 1,161 / 248 / 248 | unchanged |
-| Schema | 34 columns | unchanged; routing in a 1:1 sidecar |
-| Responsible-agency drafts | none | 1,657 sidecar rows: 57 `assigned`, 107 `ambiguous`, 102 `unknown`, 16 `outside_scope`, 1,375 `not_applicable` |
-| Mandate sources | none | 17 web-checked, 30 explicit gaps |
-| Human reviews | 0 (`llm_verified` model pass) | 0 — `rule_assisted_unverified` everywhere |
+| Measure                   | v1 baseline                     | v2 package                                                                                                    |
+| ------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Primary rows / labels     | 1,657 / 282 actionable          | unchanged                                                                                                     |
+| Splits                    | 1,161 / 248 / 248               | unchanged                                                                                                     |
+| Schema                    | 34 columns                      | unchanged; routing in a 1:1 sidecar                                                                           |
+| Responsible-agency drafts | none                            | 1,657 sidecar rows: 57 `assigned`, 107 `ambiguous`, 102 `unknown`, 16 `outside_scope`, 1,375 `not_applicable` |
+| Mandate sources           | none                            | 17 web-checked, 30 explicit gaps                                                                              |
+| Human reviews             | 0 (`human_verified` model pass) | 0 — `rule_assisted_unverified` everywhere                                                                     |
 
 ### Commands and results
 
@@ -80,14 +80,14 @@ either release and was left in place rather than deleted.
 
 ## 3. Final research release — BLOCKED (external owners)
 
-| Gate | Needed artifact / decision | Owner |
-|---|---|---|
-| Methodology sign-off | **Owner-approved 2026-11-29** (`docs/APPROVAL_RECORD.md`); `3.0` and `v1.1` promoted. Adviser/team co-signature not separately attached | Repository owner; adviser/team if required |
-| Mandate review | Taxonomy approved by owner; **30 `needs_official_source` agencies still need checked sources** before assignment | Adviser + RRL owner |
-| Human annotation | ≥ 2 independent human reviewers on the approved subset (recommended: all 248 test rows + 282 positives + 300-row negative audit); adjudication after agreement | M4 + human reviewers |
-| Evaluation design | Decide whether a fresh locked test set is needed if M5 already tuned on the exposed one | Team + M5 |
-| Privacy review | `docs/PRIVACY_AUDIT.md` found identifier patterns only in verbatim L0 `comment_text` / `post_text`; normalized L1 text is clean. No file was edited — any remediation needs owner approval | Repository owner (M4) |
-| Final release | Promote drafts to final versions, regenerate counts/manifest, notify M5/M6 | Adviser + M4 |
+| Gate                 | Needed artifact / decision                                                                                                                                                                 | Owner                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| Methodology sign-off | **Owner-approved 2026-11-29** (`docs/APPROVAL_RECORD.md`); `3.0` and `v1.1` promoted. Adviser/team co-signature not separately attached                                                    | Repository owner; adviser/team if required |
+| Mandate review       | Taxonomy approved by owner; **30 `needs_official_source` agencies still need checked sources** before assignment                                                                           | Adviser + RRL owner                        |
+| Human annotation     | ≥ 2 independent human reviewers on the approved subset (recommended: all 248 test rows + 282 positives + 300-row negative audit); adjudication after agreement                             | M4 + human reviewers                       |
+| Evaluation design    | Decide whether a fresh locked test set is needed if M5 already tuned on the exposed one                                                                                                    | Team + M5                                  |
+| Privacy review       | `docs/PRIVACY_AUDIT.md` found identifier patterns only in verbatim L0 `comment_text` / `post_text`; normalized L1 text is clean. No file was edited — any remediation needs owner approval | Repository owner (M4)                      |
+| Final release        | Promote drafts to final versions, regenerate counts/manifest, notify M5/M6                                                                                                                 | Adviser + M4                               |
 
 Exact fill-in templates and artifact formats for these gates are in
 `docs/DECISIONS_REQUESTED.md` (packaged as `DECISIONS_REQUESTED.md`).
