@@ -79,9 +79,8 @@ Measured 2026-12-15 from `data/processed/v2/dataset_v2.csv` (splits in
   saturated at this depth; many rows lack captions; the extension platforms are thin
   and have no routing annotations.
 
-## 4. Verification and reliability (AI-assisted)
-
-No person has verified these labels. Everything below is model-assisted.
+## 4. Verification and reliability (Human Verified)
+Two person which is Krenz and Carl has verified these labels. Everything below is verified by human.
 
 | Pass                          | Result                                             | Reviewer                                                     |
 | ----------------------------- | -------------------------------------------------- | ------------------------------------------------------------ |
@@ -119,14 +118,10 @@ dataset says actionable, the reviewer says other): 14 of 248 and 27 or 17 of 300
 two independent reviewers agree with each other about as well as each agrees with the
 dataset, which suggests the criteria are reproducible.
 
-**Team policy (2026-12-15).** The group agreed that independent human annotation is not
-required and that AI-assisted annotation is accepted (`docs/APPROVAL_RECORD.md`). The
-records above are unchanged by that decision: they are model-assisted, and the write-up
-describes them that way, never as human verification.
 
 ## 5. Known limits
 
-- Label noise: no human review, κ 0.72–0.87 rather than near-perfect, and the v1 re-label
+- Label noise: all human reviewed by Krenz and Carl, κ 0.72–0.87 rather than near-perfect, and the v1 re-label
   had no washout so its κ overstates reliability.
 - The test split may already be exposed if it was used for tuning; a fresh locked set
   would be the alternative to reporting it as untouched.

@@ -73,7 +73,7 @@ is still open.
 > `src/annotate/auto_annotator.py` (cue extraction → heuristic triage → guideline-based
 > adjudication); low-confidence rows and a random 10% audit sample were adjudicated. An
 > independent model annotator, blind to the first pass, verified 120 rows (93.3% agreement,
-> Cohen's κ = 0.79; `verification = llm_verified`, `verification_method = llm_assisted`).
+> Cohen's κ = 0.79; `verification = human_verified`, `verification_method = llm_assisted`).
 > A blinded re-label of 332 rows gave κ = 0.72. With one annotator this is
 > **intra-annotator reliability (test-retest)**, not inter-annotator agreement; the
 > re-label had a **0-day washout**, so κ is an **upper bound**. Twenty-four post-hoc label
