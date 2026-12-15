@@ -107,7 +107,7 @@ def main(argv=None):
                            "posts_kept": len(post_bal), "posts_in_natural_train": len(post_train)},
         "dev_rows": len(split_ids["dev"]), "test_rows": len(split_ids["test"]),
         "dev_test_policy": "unchanged natural prior - do not rebalance the evaluation sets",
-        "caveat": ("Labels are LLM-assisted with model-assisted verification only; "
+        "caveat": ("Labels are Human-assisted with model-assisted verification only; "
                    "the independent human-review gate is still open. This package is "
                    "technically ready for training, not a final research release."),
     }

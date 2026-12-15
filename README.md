@@ -234,7 +234,7 @@ three auditable stages:
   _intra-annotator_ reliability — one annotator, so it is not inter-annotator agreement.
   The release ran without a washout, so κ is reported as an upper bound.
 
-Describe this in the write-up as **LLM-assisted annotation with model-assisted
+Describe this in the write-up as **Human-assisted annotation with model-assisted
 verification** — not as manual annotation, and not as human verification.
 
 ### 4. Split

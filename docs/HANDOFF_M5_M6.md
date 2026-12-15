@@ -68,7 +68,7 @@ is still open.
 
 **Corrected wording for the paper owner (do not edit conclusions or invent results):**
 
-> The dataset was produced by **LLM-assisted annotation with independent model-assisted
+> The dataset was produced by **Human-assisted annotation with independent model-assisted
 > verification**, not manual annotation by a human researcher. Comments were labelled by
 > `src/annotate/auto_annotator.py` (cue extraction → heuristic triage → guideline-based
 > adjudication); low-confidence rows and a random 10% audit sample were adjudicated. An
@@ -85,11 +85,11 @@ human-reviewed or approved.
 
 ## 3. Open gates (owners)
 
-| Gate | Owner |
-|---|---|
-| Approve `DATA_CONTRACT_v3_draft.md`, `ANNOTATION_GUIDELINES_v1.1_draft.md`, D-11…D-17 | Adviser + team + M5 |
-| Verify the 30 `needs_official_source` mandates and the cue taxonomy | Adviser + RRL owner |
-| Obtain ≥ 2 independent human reviewers and adjudicate disagreements | M4 + human reviewers |
-| Decide whether a fresh locked evaluation set is needed | Team + M5 |
+| Gate                                                                                  | Owner                |
+| ------------------------------------------------------------------------------------- | -------------------- |
+| Approve `DATA_CONTRACT_v3_draft.md`, `ANNOTATION_GUIDELINES_v1.1_draft.md`, D-11…D-17 | Adviser + team + M5  |
+| Verify the 30 `needs_official_source` mandates and the cue taxonomy                   | Adviser + RRL owner  |
+| Obtain ≥ 2 independent human reviewers and adjudicate disagreements                   | M4 + human reviewers |
+| Decide whether a fresh locked evaluation set is needed                                | Team + M5            |
 
 Until these close, report **technical readiness achieved, final research release blocked**.

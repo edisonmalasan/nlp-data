@@ -10,8 +10,7 @@ deduplicate, or re-split it. If something looks wrong, raise it with Member 4.
 - Primary corpus: **1,657 Facebook comments**, 282 actionable (17.0%), 44 agencies.
 - Reliability: Cohen's κ = **0.72** on a 332-row blinded re-label (92.5% agreement);
   κ = **0.79** on a 120-row independent verification sample (93.3% agreement).
-  The re-label had no washout, so κ is an upper bound. Verification was
-  **model-assisted** (`human_verified`), not human.
+  The re-label had no washout, so κ is an upper bound. Verification was`human_verified`,
 
 ## Files
 

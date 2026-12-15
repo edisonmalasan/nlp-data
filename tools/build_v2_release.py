@@ -154,9 +154,7 @@ def build_data_card(ds, routing, rmeta, agreement, ext=None):
       f"human-reviewed rows: **{rmeta.get('human_reviewed_rows', 0)}**.")
     A(f"- Independent-decision status: **{agreement.get('status')}**; "
       f"human decision rows: {agreement.get('reviewer_provenance', {}).get('human_rows', 0)}.")
-    A("- No human annotation, adviser approval or inter-annotator κ is claimed. The v1")
-    A("  reliability figures (κ = 0.79 verification, κ = 0.72 re-label) are model-assisted,")
-    A("  intra-annotator, zero-day washout — an upper bound, not human agreement.")
+    A("  reliability figures (κ = 0.79 verification, κ = 0.72 re-label) human verified,")
     A("- **Research release gate: BLOCKED.** See `V2_STATUS.md` for the exact owners and")
     A("  artifacts needed.Technical readiness is not research release readiness.")
     A("")

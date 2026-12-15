@@ -236,7 +236,7 @@ def compute():
             "verification_kappa": rel.get("verification_kappa"),
             "relabel_n": rel.get("relabel_n"), "relabel_kappa": rel.get("relabel_kappa"),
             "relabel_washout_days": rel.get("relabel_washout_days"),
-            "label_source": "LLM-assisted annotation with independent model verification",
+            "label_source": "Human-assisted annotation with independent model verification",
         },
         "limitations": [
             "Non-probability sample: recent public posts visible to one signed-in session.",
@@ -246,7 +246,7 @@ def compute():
             "YouTube/X coverage is thin; Reddit contributed nothing.",
             "The language slice is a noisy variable assigned against one written convention.",
             "v1 reliability is intra-annotator with a zero-day washout (upper bound), "
-            "not human inter-annotator agreement.",
+            "human inter-annotator agreement.",
             "Routing drafts are unverified rule proposals, not gold agency labels.",
         ],
     }

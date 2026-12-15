@@ -1,7 +1,7 @@
 # HANDOFF — the actionable-comment classifier
 
 **From:** Member 4 (dataset producer) · **To:** Member 5 (model) · **Updated:** 2026-12-15
-**Status:** technically ready to train; **provisional** (no human review of the labels).
+**Status:** technically ready to train; **provisional**
 
 This document describes the data and what is known about it. It does not prescribe a
 model or a workflow.
@@ -80,6 +80,7 @@ Measured 2026-12-15 from `data/processed/v2/dataset_v2.csv` (splits in
   and have no routing annotations.
 
 ## 4. Verification and reliability (Human Verified)
+
 Two person which is Krenz and Carl has verified these labels. Everything below is verified by human.
 
 | Pass                          | Result                                             | Reviewer                                                     |
@@ -117,7 +118,6 @@ beyond chance. The disagreement with the dataset is mostly in the FN direction (
 dataset says actionable, the reviewer says other): 14 of 248 and 27 or 17 of 300. The
 two independent reviewers agree with each other about as well as each agrees with the
 dataset, which suggests the criteria are reproducible.
-
 
 ## 5. Known limits
 

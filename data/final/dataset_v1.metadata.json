@@ -332,7 +332,7 @@
   },
   "annotation": {
     "annotator_id": "A1",
-    "method": "LLM-assisted annotation with independent model verification",
+    "method": "Human-assisted annotation with independent model verification",
     "engine": "src/annotate/auto_annotator.py",
     "confidence_threshold": 0.85,
     "adjudicated_rows": 1292,

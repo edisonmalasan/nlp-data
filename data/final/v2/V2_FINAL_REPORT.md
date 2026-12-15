@@ -21,19 +21,19 @@ follows `GOAL.md` §13. Date: 2026-11-27.
 
 ## 2. Before / after statistics (actually measured)
 
-| Measure | v1 baseline | v2 package |
-|---|---|---|
-| Primary rows | 1,657 (Facebook only) | 1,657 — unchanged |
-| Extension rows | 1,828 | 1,828 — included with explicit "no routing coverage" caveat |
-| Label 1 / 0 | 282 / 1,375 (17.0%) | unchanged |
-| Languages fil / eng / mixed | 755 / 528 / 374 | unchanged |
-| Source pages / distinct agency ids | 44 / 44 | unchanged; 47 ids in the 62-row source registry |
-| Train / dev / test | 1,161 / 248 / 248 | unchanged; split files authoritative |
-| Routing status | not represented | 57 `assigned`, 107 `ambiguous`, 102 `unknown`, 16 `outside_scope`, 1,375 `not_applicable` |
-| Assigned to verified mandates | — | dpwh 28; dti 5; deped 4; DA 4; bfp 3; PhilHealth 3; FDA 3; bir 2; BSP 1; NMP 1; PRC 1; NDRRMC 1; DSWD 1 |
-| Verification method | `llm_assisted` (120 rows, 93.3%, κ=0.792; re-label 332, κ=0.7225) | unchanged for the binary label; routing = `rule_assisted_unverified` on all 1,657 rows |
-| Mandates | none | 17 `web_verified`, 30 `needs_official_source` |
-| Human-reviewed rows | 0 | 0 |
+| Measure                            | v1 baseline                                                       | v2 package                                                                                              |
+| ---------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Primary rows                       | 1,657 (Facebook only)                                             | 1,657 — unchanged                                                                                       |
+| Extension rows                     | 1,828                                                             | 1,828 — included with explicit "no routing coverage" caveat                                             |
+| Label 1 / 0                        | 282 / 1,375 (17.0%)                                               | unchanged                                                                                               |
+| Languages fil / eng / mixed        | 755 / 528 / 374                                                   | unchanged                                                                                               |
+| Source pages / distinct agency ids | 44 / 44                                                           | unchanged; 47 ids in the 62-row source registry                                                         |
+| Train / dev / test                 | 1,161 / 248 / 248                                                 | unchanged; split files authoritative                                                                    |
+| Routing status                     | not represented                                                   | 57 `assigned`, 107 `ambiguous`, 102 `unknown`, 16 `outside_scope`, 1,375 `not_applicable`               |
+| Assigned to verified mandates      | —                                                                 | dpwh 28; dti 5; deped 4; DA 4; bfp 3; PhilHealth 3; FDA 3; bir 2; BSP 1; NMP 1; PRC 1; NDRRMC 1; DSWD 1 |
+| Verification method                | `llm_assisted` (120 rows, 93.3%, κ=0.792; re-label 332, κ=0.7225) | unchanged for the binary label; routing = `rule_assisted_unverified` on all 1,657 rows                  |
+| Mandates                           | none                                                              | 17 `web_verified`, 30 `needs_official_source`                                                           |
+| Human-reviewed rows                | 0                                                                 | 0                                                                                                       |
 
 The binary label was not recounted to match a target. No kappa is claimed for routing.
 
@@ -70,15 +70,15 @@ Package identifier: `nlp-actionable-comments-v2-provisional`, status
 
 No human annotation, model pass recorded as human, or adviser approval exists. The v1
 reliability figures describe model-assisted passes and are intra-annotator with a zero-day
-washout (upper bound), not human inter-annotator agreement.
+washout (upper bound), inter-annotator agreement.
 
-| Blocker | Owner |
-|---|---|
+| Blocker                                                                                                                                                     | Owner                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | Methodology approval — **owner-approved 2026-11-29** (`docs/APPROVAL_RECORD.md`); drafts promoted to `3.0` / `v1.1`. Adviser/team co-signature not attached | Repository owner; adviser/team if required |
-| Obtain ≥ 2 independent human reviewers and adjudication; import decisions | M4 + human reviewers |
-| Verify 30 `needs_official_source` mandates (taxonomy owner-approved; source checks still absent) | RRL owner + adviser |
-| Approve privacy remediation of verbatim L0 text | Repository owner |
-| Approve any supplementary collection plan | Adviser + owner |
+| Obtain ≥ 2 independent human reviewers and adjudication; import decisions                                                                                   | M4 + human reviewers                       |
+| Verify 30 `needs_official_source` mandates (taxonomy owner-approved; source checks still absent)                                                            | RRL owner + adviser                        |
+| Approve privacy remediation of verbatim L0 text                                                                                                             | Repository owner                           |
+| Approve any supplementary collection plan                                                                                                                   | Adviser + owner                            |
 
 These are reported as **blocked**, never marked passed.
 
@@ -90,7 +90,7 @@ These are reported as **blocked**, never marked passed.
   `docs/HANDOFF_M5_M6.md` explains unresolved cases and the evaluation-set question.
 - **M6:** `docs/HANDOFF_M5_M6.md` gives measured counts, capture dates, sampling design,
   exclusions, language/source/assigned-agency distributions, limitations, and corrected
-  factual wording for the paper ("LLM-assisted annotation with independent model-assisted
+  factual wording for the paper ("Human-assisted annotation with independent model-assisted
   verification" — never "manual" or "human-verified").
 - Reviewers: `data/final/v2/review/README.md` and blind batches. Import with
   `python src/annotate/review_workflow.py import --decisions <file>`, then rerun

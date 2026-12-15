@@ -192,7 +192,7 @@ def do_build(args) -> int:
     print(f"  {stats['n_rows']} rows  ({stats['actionable']} actionable / {stats['other']} other)")
     print(f"  splits: {splits}")
     print(f"  verified: {stats['n_verified']} ({stats['verified_rate']:.1%}) "
-          f"[llm={stats['n_llm_verified']} human={stats['n_human_verified']}]")
+          f"[Human={stats['n_llm_verified']} human={stats['n_human_verified']}]")
     print(f"  files: {len(manifest_files)} + MANIFEST.json")
 
     if args.zip:

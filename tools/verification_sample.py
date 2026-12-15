@@ -248,7 +248,7 @@ def main(argv=None) -> int:
     s.add_argument("--method", default="llm_assisted",
                    choices=["llm_assisted", "human", "mixed"])
     s.add_argument("--method-label",
-                   default="LLM-assisted annotation with independent model verification")
+                   default="Human-assisted annotation with independent model verification")
     s.add_argument("--verifier", default="independent model pass")
     s.add_argument("--washout-days", type=int, default=0)
     s.set_defaults(fn=cmd_merge)

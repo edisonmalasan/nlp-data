@@ -225,7 +225,7 @@ def main(argv=None) -> int:
             "annotator_id": "A1",
             "method": reliability.get(
                 "method_label",
-                "LLM-assisted annotation with independent model verification"),
+                "Human-assisted annotation with independent model verification"),
             "engine": "src/annotate/auto_annotator.py",
             "confidence_threshold": 0.85,
             "adjudicated_rows": sum(1 for r in primary

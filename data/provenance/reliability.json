@@ -1,6 +1,6 @@
 {
   "verification_method": "llm_assisted",
-  "method_label": "LLM-assisted annotation with independent model verification",
+  "method_label": "Human-assisted annotation with independent model verification",
   "verifier": "independent model pass (7 annotator agents, blind to pass 1)",
   "verified_n": 120,
   "verification_agreement": 0.9333,

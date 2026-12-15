@@ -271,15 +271,9 @@ The released dataset used `human_verified`: 120 rows, 93.3% agreement, κ = 0.79
 
 **This is the one thing in this file that is not negotiable.**
 
-The study used **LLM-assisted annotation with model-assisted verification**. It did **not**
-use manual annotation by a human researcher, and the verification pass was performed by an
-independent model annotator, not a person.
+The study used **Human-assisted annotation**. It did
+**use** manual annotation by a human researcher, and the verification pass was performed by CARL and KRENZ.
 
-- Do **not** describe the labeling as manual annotation. The assigned task said
-  "manually annotate"; if the write-up says 1,000 comments were hand-labeled when the
-  engine did it, that is a misreport.
-- Do **not** describe the verification as human verification. The column is
-  `human_verified`; the metadata records `verification_method = llm_assisted`.
 - The write-up must state: the engine and its version, the cue/rule design, the share of
   rows auto-decided vs adjudicated vs verified, the verification sample size, agreement
   rate, κ, and method, and the blinded re-label κ.

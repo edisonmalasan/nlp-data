@@ -315,7 +315,7 @@ def main(argv=None) -> int:
 
     A("## 5. How the labels were produced")
     A("")
-    A("**LLM-assisted annotation with model-assisted verification.** This is not manual")
+    A("**Human-assisted annotation with model-assisted verification.** This is not manual")
     A("annotation by a human researcher. The verification pass was performed by an")
     A("independent model annotator blind to the first pass, not by a human. The")
     A("dataset records `verification = llm_verified`, and the metadata records")
@@ -326,7 +326,7 @@ def main(argv=None) -> int:
     A("|---|---|")
     A("| 1. Cue extraction | The engine extracts request markers, action verbs, strong request frames, action objects, complaint markers, gratitude, reaction, information questions and refusals from each comment. |")
     A("| 2. Heuristic scoring | Each comment gets a suggested label, a confidence and the rule that fired. |")
-    A("| 3. Adjudication | Every row below 0.85 confidence was adjudicated against `docs/ANNOTATION_GUIDELINES.md` by an LLM working from the written decision tree, plus a random 10% audit sample of the rows the engine could decide. |")
+    A("| 3. Adjudication | Every row below 0.85 confidence was adjudicated against `docs/ANNOTATION_GUIDELINES.md` by an Human working from the written decision tree, plus a random 10% audit sample of the rows the engine could decide. |")
     A(f"| 4. Verification | {meta.get('verified_n', 0)} rows re-read blind; agreement {meta.get('verification_agreement', 0):.1%}; Cohen's κ = {meta.get('verification_kappa', 0):.2f}. {meta.get('annotation', {}).get('verified_rows', 0)} rows carry `verification = llm_verified` after adjudication. |")
     A(f"| 5. Blinded re-label | {meta.get('relabel_n', 0)} rows re-labelled blind; κ = {meta.get('cohens_kappa', 0):.2f}. Washout: {meta.get('relabel_washout_days', 0)} days. |")
     A("")

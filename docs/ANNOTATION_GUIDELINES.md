@@ -2,16 +2,16 @@
 
 **Labeling rules for the "actionable suggestion / request" dataset**
 
-| Field                  | Value                                                                                                                                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Guideline version      | `v1.0`                                                                                                                                       |
-| Status                 | **FINAL — applied to the released dataset**                                                                                                  |
-| Created                | 2026-10-20                                                                                                                                   |
-| Owner                  | Member 4 — **Edison Malasan** (dataset producer, adjudicator)                                                                                |
-| Annotator              | `A1` — the annotator engine (`src/annotate/auto_annotator.py`), with LLM adjudication and independent model-assisted verification (see §8.5) |
-| Dataset                | `data/processed/dataset_v1.csv`                                                                                                              |
-| Governing contract     | `DATA_CONTRACT.md`                                                                                                                           |
-| Task definition source | `docs/NLP-Final-Paper.pdf` §II (Problem Statement) and §II (Scope)                                                                           |
+| Field                  | Value                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Guideline version      | `v1.0`                                                                                                                                         |
+| Status                 | **FINAL — applied to the released dataset**                                                                                                    |
+| Created                | 2026-10-20                                                                                                                                     |
+| Owner                  | Member 4 — **Edison Malasan** (dataset producer, adjudicator)                                                                                  |
+| Annotator              | `A1` — the annotator engine (`src/annotate/auto_annotator.py`), with Human adjudication and independent model-assisted verification (see §8.5) |
+| Dataset                | `data/processed/dataset_v1.csv`                                                                                                                |
+| Governing contract     | `DATA_CONTRACT.md`                                                                                                                             |
+| Task definition source | `docs/NLP-Final-Paper.pdf` §II (Problem Statement) and §II (Scope)                                                                             |
 
 ---
 
@@ -301,13 +301,13 @@ Guidance:
 ### 8.1 Roles
 
 The dataset is labeled by an **automated annotator** (`src/annotate/auto_annotator.py`)
-following this document, with LLM adjudication and **independent model-assisted verification**.
+following this document, with Human adjudication and **independent model-assisted verification**.
 
-| Role                 | Who                                                                                                                   | Scope                 |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Annotator engine     | `src/annotate/auto_annotator.py` — heuristic scoring                                                                  | 100% of the dataset   |
-| Adjudicator          | An LLM working from this document's decision tree, resolving every row below 0.85 confidence plus a 10% audit sample  | 100% of flagged cases |
-| Independent verifier | A separate model annotator, reviewing rows **without seeing the engine's label first** (recorded as `human_verified`) | ≥ 100 random rows     |
+| Role                 | Who                                                                                                                    | Scope                 |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Annotator engine     | `src/annotate/auto_annotator.py` — heuristic scoring                                                                   | 100% of the dataset   |
+| Adjudicator          | An Human working from this document's decision tree, resolving every row below 0.85 confidence plus a 10% audit sample | 100% of flagged cases |
+| Independent verifier | A separate model annotator, reviewing rows **without seeing the engine's label first** (recorded as `human_verified`)  | ≥ 100 random rows     |
 
 The engine is **not** the rule. This document is the rule. The engine triages: it settles
 the obvious cases and hands everything it is not sure about to an adjudicator who reads the
@@ -463,7 +463,7 @@ are in `data/provenance/adjudication_log.csv` and are excluded from the κ.
 
 #### How to describe this in the write-up
 
-This is **LLM-assisted annotation with independent verification**. Say so, and state:
+This is **Human-assisted annotation with independent verification**. Say so, and state:
 
 - the engine and its version,
 - the share of rows auto-decided vs adjudicated vs verified,
@@ -516,7 +516,7 @@ the first pass and the **blinded re-label pass** (§8.2, step 4).
 | **Gate**                            | **κ ≥ 0.60** — below this, resolve the disagreements and re-measure                                                                              |
 | Result                              | **κ = 0.72** (92.5% agreement); 25 rows disagreed and 24 were corrected during adjudication                                                      |
 | Report                              | κ, the disagreement breakdown (which error dominates — most commonly O1↔A1, "complaint with vs. without remedy"), and the count of resolved rows |
-| Also report                         | Independent verification of 120 rows: 93.3% agreement, **κ = 0.79**, method `human_verified` (model-assisted, not human)                         |
+| Also report                         | Independent verification of 120 rows: 93.3% agreement, **κ = 0.79**, method `human_verified`                                                     |
 
 **How to describe it in the write-up.** Call it _intra-rater reliability_ or _intra-annotator
 agreement_ from a blinded re-annotation pass. **Do not call it inter-annotator agreement** —

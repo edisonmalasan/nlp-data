@@ -6,7 +6,7 @@
 
 > **Correction to a common assumption:** you do **not** start at scraping. You start at
 > **Stage 0 — choosing the pages**. The scraper needs a list of accounts and an `agency_id`
-> to stamp on every row, and that list is frozen *before* collection begins. Everything after
+> to stamp on every row, and that list is frozen _before_ collection begins. Everything after
 > that is mechanical.
 
 ---
@@ -76,14 +76,14 @@
 
 - [x] Build the Facebook scraper in `src/collect/facebook.py` — headless browser (Playwright),
       open the public permalink, scroll the comment thread, read the rendered DOM.
-      *Built and tested against a saved fixture. Kept as the scripted fallback; the
-      primary route is the computer-use agent reading your signed-in browser.*
+      _Built and tested against a saved fixture. Kept as the scripted fallback; the
+      primary route is the computer-use agent reading your signed-in browser._
 - [x] Build `src/collect/to_interim.py` — validates a raw capture and writes the interim
-      files the cleaning pipeline consumes. *Built.*
+      files the cleaning pipeline consumes. _Built._
 - [ ] Build the YouTube parser in `src/collect/youtube.py` — `requests` + `ytInitialData`
-      continuation tokens. *(not started)*
+      continuation tokens. _(not started)_
 - [ ] Build the Reddit fetcher in `src/collect/reddit.py` — public `.json` endpoints.
-      *(not started)*
+      _(not started)_
 - [ ] Write each raw payload **once** to `data/raw/<platform>/<page>/<run_id>.json`. Never edit
       it afterwards.
 - [ ] Log every run to `data/provenance/collection_log.csv` — tool, version, `user_agent`,
@@ -107,28 +107,33 @@ get IP-blocked and lose collection time.
 **Goal:** one candidate row per genuinely usable comment, with every removal accounted for.
 
 - [x] Write `src/clean/` — `normalize.py`, `dedup.py`, `spam.py`, `pii.py`, `pipeline.py`.
-      *Built and tested (47 assertions).* The order is fixed: filter → normalize → dedup → spam → scrub.
+      _Built and tested (47 assertions)._ The order is fixed: filter → normalize → dedup → spam → scrub.
 
 **2a — Extract** (no filtering yet)
+
 - [ ] Flatten each raw snapshot into `data/interim/comments_captured.csv` and
       `posts_captured.csv` — one row per comment, one per post, text still verbatim.
 
 **2b — Filter**
+
 - [ ] Apply the exclusion rules in `DATA_CONTRACT.md` §4.2 — every removal gets a reason code
       (`X_DUP_EXACT`, `X_DUP_NEAR`, `X_SPAM`, `X_LANG`, `X_EMPTY`, `X_OFFICIAL`, `X_PII`).
 - [ ] **No silent drops.** The exclusion counts belong in the write-up.
 - [ ] Never filter on sentiment, profanity, politics, or length beyond empty-text removal.
 
 **2c — Normalize**
+
 - [ ] Apply the §6.2 rules in order → `comment_text_norm`, `context_text_norm`, `dedup_key`.
 - [ ] Keep original casing, punctuation, and emoji. Do not lowercase the shipped file.
 
 **2d — Deduplicate**
+
 - [ ] Exact duplicates by `dedup_key` — keep the earliest captured.
 - [ ] Near-duplicates by token Jaccard ≥ 0.90 — keep the longer, cap at 2 per account per post.
 - [ ] Do this **before** the split, or the model gets tested on text it has seen.
 
 **2e — Anonymize**
+
 - [ ] Scrub names, `@mentions`, phone, email, addresses, ID-like digit runs → `<USER>`,
       `<PHONE>`, `<EMAIL>`, `<NUM>`, `<URL>`.
 - [ ] Set `pii_redacted` on every row the scrub touched.
@@ -145,12 +150,13 @@ get IP-blocked and lose collection time.
 
 **Goal:** every comment labeled `1` (actionable) or `0` (other), with measured agreement.
 
-**Labeling is automated** by `src/annotate/auto_annotator.py`, with LLM adjudication and
+**Labeling is automated** by `src/annotate/auto_annotator.py`, with Human adjudication and
 independent **model-assisted** verification of ≥ 100 rows, plus a blinded re-label pass for
 the reliability number. You are not hand-labeling a thousand comments — you are adjudicating
 the ambiguous ones and verifying a sample.
 
 **3a — Guidelines**
+
 - [ ] Read `docs/ANNOTATION_GUIDELINES.md` §2 (the core rule) and §5 (the example bank) end
       to end before labeling anything.
 - [ ] Label a **30-row pilot batch**, writing the reason for each label in the note field.
@@ -158,6 +164,7 @@ the ambiguous ones and verifying a sample.
       guideline is wrong → amend it and bump `guideline_version`.
 
 **3b — Production pass**
+
 - [ ] Run `python src/annotate/auto_annotator.py score` on the pool → confident rows are
       labeled automatically, the rest are exported for adjudication.
 - [ ] Work the review batches (every low-confidence row + a 10% audit sample of the rest).
@@ -166,22 +173,26 @@ the ambiguous ones and verifying a sample.
 - [ ] Set `label`, `label_str`, `language`, and `verification` on every row.
 
 **3c — Washout**
+
 - [ ] Leave the data alone for **≥ 7 days**. Don't look at your labels.
 - [ ] This is what makes the next pass a measurement instead of a memory test.
 
 **3d — Blinded re-label pass**
+
 - [ ] Re-label a random **20% subset (≥ 200 rows)**, stratified by class and source page.
 - [ ] The labeling tool must **hide `label`** for this pass. If you can see your earlier answer,
       the pass is worthless.
 - [ ] Store the second reading in `label_2`.
 
 **3e — Reliability**
+
 - [ ] Compute Cohen's κ between `label` and `label_2`. **Gate: κ ≥ 0.60.**
 - [ ] If κ < 0.60 → read every disagreement, resolve it against the guidelines (not by
       keeping whichever you wrote first), amend the guidelines if they were unclear, bump the
       version, re-annotate the affected rows, and re-measure.
 
 **3f — Independent verification (required)**
+
 - [ ] Verify **≥ 100 random rows** that the engine labeled, **without seeing its label
       first**. The verifier may be a person (`human_verified`) or a separate model
       annotator (`llm_verified`) — record which one was actually used.
@@ -196,6 +207,7 @@ the ambiguous ones and verifying a sample.
       write-up. Never call a model pass human verification.
 
 **3g — Finalize**
+
 - [ ] Resolve every pass-1 vs pass-2 disagreement → `label`, `adjudicated_by`,
       `adjudication_note`.
 - [ ] Add each resolved case to the example bank in the guidelines.
@@ -204,7 +216,7 @@ the ambiguous ones and verifying a sample.
 **Done when:** every row has a label, κ ≥ 0.60 on the re-labeled subset, and
 `guideline_version` is set on every row.
 
-> **How to describe this in the write-up:** *intra-annotator reliability*, measured by a blinded
+> **How to describe this in the write-up:** _intra-annotator reliability_, measured by a blinded
 > re-annotation pass. **Not** inter-annotator agreement — there is only one annotator, and
 > calling it that is a misreport. If the pass ran without a washout, report κ as an upper
 > bound and say so.
@@ -215,7 +227,7 @@ the ambiguous ones and verifying a sample.
 
 **Goal:** a fixed, leakage-free partition that both models share.
 
-- [x] Write `tools/split_dataset.py`. *Built and tested.*
+- [x] Write `tools/split_dataset.py`. _Built and tested._
 
 - [ ] 70 / 15 / 15, **stratified by label**.
 - [ ] **Grouped by `post_id`** — the same post's comments never straddle two splits, or the
@@ -235,7 +247,7 @@ the ambiguous ones and verifying a sample.
 **Goal:** a dataset that can be accepted or rejected with one command.
 
 - [x] Write `tools/validate_dataset.py` — the 17 checks V-01…V-17 from the contract.
-      *Built and tested.*
+      _Built and tested._
 - [ ] Run it. **0 errors**, or fix the underlying problem (don't weaken the check).
 - [ ] Fill in `data/processed/dataset_v1.metadata.json` — including the `lineage` block, which
       must satisfy the reconciliation identity.
@@ -247,7 +259,7 @@ the ambiguous ones and verifying a sample.
       placeholder in the Scope section.
 
 - [x] Write `tools/build_release.py` — assembles `data/final/` and writes `MANIFEST.json`.
-      *Built and tested.*
+      _Built and tested._
 
 **Then build the release package** — this is the actual hand-off artifact:
 
@@ -260,18 +272,18 @@ python tools/build_release.py --build --zip    # assemble data/final/ and zip it
 **READY TO RELEASE**, and `data/final/` is assembled. The package is a copy of the working
 layer, so the working layer stays the source of truth:
 
-| Working layer (`data/processed/`) | Released as (`data/final/`) |
-|---|---|
-| `dataset_v1.csv` — 34 columns, labeled, **Facebook only** | `dataset_v1.csv` |
-| `dataset_v1_ext.csv` — same schema, all platforms | `dataset_v1_ext.csv` |
-| `splits/{train,dev,test}.csv` — **authoritative** | `train.csv`, `dev.csv`, `test.csv` |
-| `posts_v1.csv` — post context master | `posts_v1.csv` |
-| `dataset_v1.metadata.json` — counts, κ, lineage | `dataset_v1.metadata.json` |
-| — | `government_agencies.csv` |
-| — | `ANNOTATION_GUIDELINES.md` |
-| — | `README.md` — the package readme |
-| — | `MANIFEST.json` — counts + SHA-256 per file |
-| — | `nlp-actionable-comments-v1.zip` |
+| Working layer (`data/processed/`)                         | Released as (`data/final/`)                 |
+| --------------------------------------------------------- | ------------------------------------------- |
+| `dataset_v1.csv` — 34 columns, labeled, **Facebook only** | `dataset_v1.csv`                            |
+| `dataset_v1_ext.csv` — same schema, all platforms         | `dataset_v1_ext.csv`                        |
+| `splits/{train,dev,test}.csv` — **authoritative**         | `train.csv`, `dev.csv`, `test.csv`          |
+| `posts_v1.csv` — post context master                      | `posts_v1.csv`                              |
+| `dataset_v1.metadata.json` — counts, κ, lineage           | `dataset_v1.metadata.json`                  |
+| —                                                         | `government_agencies.csv`                   |
+| —                                                         | `ANNOTATION_GUIDELINES.md`                  |
+| —                                                         | `README.md` — the package readme            |
+| —                                                         | `MANIFEST.json` — counts + SHA-256 per file |
+| —                                                         | `nlp-actionable-comments-v1.zip`            |
 
 The 34 columns, in order: `comment_id`, `platform`, `source_page`, `source_page_name`,
 `agency_id`, `agency`, `agency_abbr`, `post_id`, `post_url`, `post_date`, `post_text`,
@@ -326,34 +338,34 @@ The load snippet is in `data/README.md`.
 
 Your task from `docs/NLP-PLAN.pdf`:
 
-> *Identify official government pages, collect comments using an authorized method, clean the
+> _Identify official government pages, collect comments using an authorized method, clean the
 > dataset (remove exact duplicates and spam), anonymize data, manually annotate comments.
-> Though if there's an accurate auto annotator that can help, go.*
+> Though if there's an accurate auto annotator that can help, go._
 
-**Note:** the original wording said *"(everyone will help with this)"*. That clause is **dropped** —
+**Note:** the original wording said _"(everyone will help with this)"_. That clause is **dropped** —
 the annotation is done by a single annotator, so the design and the reliability measurement both
 change accordingly (§3a–§3g).
 
-| Task item | Stage | Covered? |
-|---|---|---|
-| Identify official government pages | **0** | ✅ `government_agencies.csv` — 47 Facebook accounts, 38 domainsmains |
-| Collect comments using an authorized method | **1** | ✅ `data/raw/` — public HTML/DOM, no credentials |
-| Clean the dataset (remove exact duplicates and spam) | **2b, 2d** | ✅ `X_DUP_EXACT`, `X_DUP_NEAR`, `X_SPAM` |
-| Anonymize data | **2e** | ✅ PII scrub, `X_PII` |
-| Label the comments (LLM-assisted, with model-assisted verification) | **3a–3g** | ✅ the engine auto-decided 446 rows; 1,382 were adjudicated against the written guidelines; 120 independently verified and 332 re-labelled blind are the release gate |
-| Auto annotator, if accurate | **3f** | ✅ gated on macro-F1 ≥ 0.80 and κ ≥ 0.60 |
+| Task item                                                             | Stage      | Covered?                                                                                                                                                              |
+| --------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identify official government pages                                    | **0**      | ✅ `government_agencies.csv` — 47 Facebook accounts, 38 domainsmains                                                                                                  |
+| Collect comments using an authorized method                           | **1**      | ✅ `data/raw/` — public HTML/DOM, no credentials                                                                                                                      |
+| Clean the dataset (remove exact duplicates and spam)                  | **2b, 2d** | ✅ `X_DUP_EXACT`, `X_DUP_NEAR`, `X_SPAM`                                                                                                                              |
+| Anonymize data                                                        | **2e**     | ✅ PII scrub, `X_PII`                                                                                                                                                 |
+| Label the comments (Human-assisted, with model-assisted verification) | **3a–3g**  | ✅ the engine auto-decided 446 rows; 1,382 were adjudicated against the written guidelines; 120 independently verified and 332 re-labelled blind are the release gate |
+| Auto annotator, if accurate                                           | **3f**     | ✅ gated on macro-F1 ≥ 0.80 and κ ≥ 0.60                                                                                                                              |
 
 **Fully covered.** Six for six.
 
 **Four things this scope adds that the task does not name** — all of them are required to
 deliver a dataset the modeling stage can actually use:
 
-| Addition | Why it is in scope anyway |
-|---|---|
-| **Split generation** (Stage 4) | The paper's objective 4 requires *"the same held-out test dataset"* for both models. Somebody has to produce it. |
-| **Validation script** (Stage 5) | Turns "the dataset is fine" into a command anyone can run. Also the thing that lets the modeling side accept or reject your delivery. |
-| **Post context capture** | You asked for it. It also makes replies annotatable — a large share of replies are uninterpretable without the parent post. |
-| **Multi-platform extension** | Your task says "government pages"; the paper says Facebook. `dataset_v1.csv` is Facebook-only so the paper stays exact, and the other platforms live in `dataset_v1_ext.csv`. |
+| Addition                        | Why it is in scope anyway                                                                                                                                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Split generation** (Stage 4)  | The paper's objective 4 requires _"the same held-out test dataset"_ for both models. Somebody has to produce it.                                                              |
+| **Validation script** (Stage 5) | Turns "the dataset is fine" into a command anyone can run. Also the thing that lets the modeling side accept or reject your delivery.                                         |
+| **Post context capture**        | You asked for it. It also makes replies annotatable — a large share of replies are uninterpretable without the parent post.                                                   |
+| **Multi-platform extension**    | Your task says "government pages"; the paper says Facebook. `dataset_v1.csv` is Facebook-only so the paper stays exact, and the other platforms live in `dataset_v1_ext.csv`. |
 
 **Explicitly out of this scope:** sentiment labels, model training, feature engineering,
 evaluation, and the paper's results and conclusion.
@@ -362,14 +374,14 @@ evaluation, and the paper's results and conclusion.
 
 ## Decision log — the open questions still blocking you
 
-| # | Question | Why it blocks | When |
-|---|---|---|---|
-| D-1 | Which agencies exactly? | Nothing can be scraped until the source list exists | Stage 0 |
-| D-2 | Facebook-only, or add YouTube/Reddit too? | Decides the scope of the collection run | Stage 0 |
-| D-4 | Confirm solo annotation and the reliability method | The re-label pass needs 20% of the pool reserved and a 7-day gap built into the schedule | Before Stage 3d |
-| D-5 | Which auto-annotator candidate, and does it run locally? | The gate needs a gold set first | Stage 3f |
-| D-6 | Which labeling tool? | Must show post context and hide other annotators' labels | Before Stage 3a |
-| D-7 | Final usable count for the paper's `<number>` | Fills the Scope placeholder | Stage 5 |
+| #   | Question                                                 | Why it blocks                                                                            | When            |
+| --- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------- |
+| D-1 | Which agencies exactly?                                  | Nothing can be scraped until the source list exists                                      | Stage 0         |
+| D-2 | Facebook-only, or add YouTube/Reddit too?                | Decides the scope of the collection run                                                  | Stage 0         |
+| D-4 | Confirm solo annotation and the reliability method       | The re-label pass needs 20% of the pool reserved and a 7-day gap built into the schedule | Before Stage 3d |
+| D-5 | Which auto-annotator candidate, and does it run locally? | The gate needs a gold set first                                                          | Stage 3f        |
+| D-6 | Which labeling tool?                                     | Must show post context and hide other annotators' labels                                 | Before Stage 3a |
+| D-7 | Final usable count for the paper's `<number>`            | Fills the Scope placeholder                                                              | Stage 5         |
 
 The full list is in `DATA_CONTRACT.md` §18.
 

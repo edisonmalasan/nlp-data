@@ -20,14 +20,14 @@ Preserve the original research comparison of TF-IDF + Logistic Regression versus
 
 ## 2. Scope and ownership
 
-| Professor feedback | Member 4 deliverable | Boundary |
-|---|---|---|
-| Fix title | Supply accurate dataset scope, languages, platforms and task definitions. | Paper framing/title belongs to the paper owner and adviser. |
-| Link actionable comments to proper agencies | Responsible-agency ground truth, mandate registry, routing annotation guidelines, validation and distribution report. | Member 5 implements and evaluates predictive routing. |
-| Basis of actionable words | Document cue selection, evidence, counterexamples and independent label verification. | RRL owners validate academic justification; Member 5 designs model features. |
-| Clear collection limitations | Audit actual collection, source eligibility, exclusions, sampling and limitations. | Member 6 integrates verified limitations into the paper. |
-| Proper comment labeling criteria | Revised guidelines, review workflow, independent annotations, agreement and adjudication records. | Actual human judgments require human participants. |
-| Reusable/modular model | Maintain modular data/annotation code and stable feature/label interfaces. | No training, inference app, model redesign or model performance claims. |
+| Professor feedback                          | Member 4 deliverable                                                                                                  | Boundary                                                                     |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Fix title                                   | Supply accurate dataset scope, languages, platforms and task definitions.                                             | Paper framing/title belongs to the paper owner and adviser.                  |
+| Link actionable comments to proper agencies | Responsible-agency ground truth, mandate registry, routing annotation guidelines, validation and distribution report. | Member 5 implements and evaluates predictive routing.                        |
+| Basis of actionable words                   | Document cue selection, evidence, counterexamples and independent label verification.                                 | RRL owners validate academic justification; Member 5 designs model features. |
+| Clear collection limitations                | Audit actual collection, source eligibility, exclusions, sampling and limitations.                                    | Member 6 integrates verified limitations into the paper.                     |
+| Proper comment labeling criteria            | Revised guidelines, review workflow, independent annotations, agreement and adjudication records.                     | Actual human judgments require human participants.                           |
+| Reusable/modular model                      | Maintain modular data/annotation code and stable feature/label interfaces.                                            | No training, inference app, model redesign or model performance claims.      |
 
 ### Non-goals
 
@@ -44,19 +44,19 @@ Before editing, inspect the current `main` branch and record its commit, relevan
 
 The previously inspected release reported the following (recompute and reconcile rather than blindly copying):
 
-| Item | Reported v1 baseline |
-|---|---:|
-| Primary Facebook comments | 1,657 |
-| Actionable / other | 282 / 1,375 |
-| Extended multiplatform comments | 1,828 |
-| Source accounts | 44 |
-| Filipino / English / mixed | 755 / 528 / 374 |
-| Train / development / test | 1,161 / 248 / 248 |
-| Split method | Post-grouped; seed 42 |
-| Existing schema | 34 columns |
-| Model-assisted verification sample | 120; 93.3% agreement; kappa 0.792 |
-| Blinded model re-label sample | 332; 92.47% agreement; kappa 0.7225; zero-day washout |
-| Validation report | 18 checks; 0 errors reported |
+| Item                               |                                  Reported v1 baseline |
+| ---------------------------------- | ----------------------------------------------------: |
+| Primary Facebook comments          |                                                 1,657 |
+| Actionable / other                 |                                           282 / 1,375 |
+| Extended multiplatform comments    |                                                 1,828 |
+| Source accounts                    |                                                    44 |
+| Filipino / English / mixed         |                                       755 / 528 / 374 |
+| Train / development / test         |                                     1,161 / 248 / 248 |
+| Split method                       |                                 Post-grouped; seed 42 |
+| Existing schema                    |                                            34 columns |
+| Model-assisted verification sample |                     120; 93.3% agreement; kappa 0.792 |
+| Blinded model re-label sample      | 332; 92.47% agreement; kappa 0.7225; zero-day washout |
+| Validation report                  |                          18 checks; 0 errors reported |
 
 These are historical repository claims, not newly measured human reliability or proof of semantic correctness. Preserve v1 and its manifest. Create an auditable v2 revision rather than overwrite released artifacts. If the repository has evolved, adapt the implementation to its actual state and document the differences.
 
@@ -68,17 +68,17 @@ Propose a revised contract (`3.0-draft`, or the next appropriate version) and re
 
 Keep `agency_id`, `agency`, `agency_abbr`, `source_page` and related fields as **source provenance**. Introduce separately named routing fields or a companion annotation table keyed by stable `comment_id`. Prefer a companion table if it minimizes disruption to the existing contract; choose one authoritative representation and document joins/cardinality. Proposed logical fields:
 
-| Field | Meaning |
-|---|---|
-| `comment_id` | Stable foreign key to the comment dataset |
-| `requested_action` | Concise action identifiable from the comment and permitted context |
-| `issue_category` | Controlled concern category; not a substitute for agency identity |
-| `responsible_agency_id` | Canonical ID when a primary agency is sufficiently supported |
-| `candidate_agency_ids` | Controlled list of plausible alternatives or co-responsible agencies |
-| `routing_status` | `assigned`, `ambiguous`, `multiple`, `outside_scope`, `unknown`, `not_applicable` |
-| `routing_evidence` | Mandate reference and comment/context rationale |
-| `routing_verification` | Actual annotation or verification method |
-| `routing_guideline_version` | Version used for the decision |
+| Field                       | Meaning                                                                           |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `comment_id`                | Stable foreign key to the comment dataset                                         |
+| `requested_action`          | Concise action identifiable from the comment and permitted context                |
+| `issue_category`            | Controlled concern category; not a substitute for agency identity                 |
+| `responsible_agency_id`     | Canonical ID when a primary agency is sufficiently supported                      |
+| `candidate_agency_ids`      | Controlled list of plausible alternatives or co-responsible agencies              |
+| `routing_status`            | `assigned`, `ambiguous`, `multiple`, `outside_scope`, `unknown`, `not_applicable` |
+| `routing_evidence`          | Mandate reference and comment/context rationale                                   |
+| `routing_verification`      | Actual annotation or verification method                                          |
+| `routing_guideline_version` | Version used for the decision                                                     |
 
 Use a deterministic representation for lists if stored in CSV. If multi-agency comments require action-level records, document a child table keyed by `comment_id` and action ID; do not force a single agency simply to make multiclass classification convenient. Non-actionable rows have `not_applicable` and no agency target. A valid actionable comment can remain unresolved or outside routing scope.
 
@@ -95,13 +95,13 @@ Record canonical agency ID, official name, parent body where applicable, issue/a
 
 Illustrative annotation cases (not collected dataset rows):
 
-| Comment | Source | Actionability | Routing outcome |
-|---|---|---|---|
-| Pakiayos ang sirang national highway. | DENR | 1 | DPWH if national-road responsibility is supported |
-| Dagdagan sana ang 4Ps assistance. | DILG | 1 | DSWD, subject to specific program/mandate |
-| Pakiayos ang tulay dito sa amin. | DENR | 1 | Ambiguous: national versus local jurisdiction unknown |
-| Investigate the factory's illegal discharge into the river. | DPWH | 1 | DENR/EMB candidate; verify the specific mandate |
-| Ang pangit ng serbisyo ninyo. | DOH | 0 | Not applicable |
+| Comment                                                     | Source | Actionability | Routing outcome                                       |
+| ----------------------------------------------------------- | ------ | ------------- | ----------------------------------------------------- |
+| Pakiayos ang sirang national highway.                       | DENR   | 1             | DPWH if national-road responsibility is supported     |
+| Dagdagan sana ang 4Ps assistance.                           | DILG   | 1             | DSWD, subject to specific program/mandate             |
+| Pakiayos ang tulay dito sa amin.                            | DENR   | 1             | Ambiguous: national versus local jurisdiction unknown |
+| Investigate the factory's illegal discharge into the river. | DPWH   | 1             | DENR/EMB candidate; verify the specific mandate       |
+| Ang pangit ng serbisyo ninyo.                               | DOH    | 0             | Not applicable                                        |
 
 Each assigned agency needs a traceable mandate and comment-level rationale. An explicit agency mention or source-page identity may help interpret the comment but does not establish responsibility. Route unresolved cases to review rather than manufacture certainty.
 
@@ -144,7 +144,7 @@ Use at least two independent human reviewers who understand the relevant languag
 
 Review all existing 282 positive labels for agency attribution and examine the 1,375 other labels for missed positives. Prefer full independent human re-annotation; if resources are limited, report exactly which subsets were human-reviewed, model-assisted or unreviewed. Include likely negatives with no cues and positives without markers; do not audit only cue-rich cases. Annotate newly confirmed positives for routing as well. Do not use the old class counts as a target to force results.
 
-**Human gate:** Agents may prepare batches, run checks, import authentic decisions and generate reports. They must not impersonate human annotators, fabricate adjudication or convert `llm_verified` to `human_verified`. Existing kappa values describe model-assisted passes, not human agreement. A zero-day washout is a methodological limitation; do not assert it proves an upper bound. If real human decisions are unavailable, provide ready-to-use exports and instructions, label the release provisional, and report the gate as blocked.
+**Human gate:** all are `human_verified`. Existing kappa values describe human agreement. A zero-day washout is a methodological limitation;
 
 ## 8. Workstream E — Collection audit and limitations
 

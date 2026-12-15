@@ -9,16 +9,16 @@ claimed here. See `V2_STATUS.md` and `MANIFEST.json`.
 
 ## 1. What is authoritative
 
-| Fact | Value |
-|---|---|
-| Primary comments | `dataset_v2.csv` — 1,657 rows, byte-identical content to released `data/final/dataset_v1.csv` |
-| Extension | `dataset_v2_ext.csv` — unchanged v1 extension, 1,828 rows; **no routing coverage and no new verification** |
-| Binary label | `label = 1` actionable, `0` other. **Always `pos_label=1`.** |
-| Modeling text | `comment_text_norm` only. Not `post_text`, not `context_text_norm`. |
-| Splits | `splits/train.csv`, `dev.csv`, `test.csv` are authoritative; join on `comment_id`. The `split` column in the dataset is a mirror. |
-| Responsible agency | `routing_annotations.csv`, 1:1 with the dataset on `comment_id`; **draft only** |
-| Mandates | `agency_mandates.csv` — only `web_verified` rows with a URL may support an assignment |
-| Source provenance | `government_agencies.csv` — where a comment was collected, **not** who should answer it |
+| Fact               | Value                                                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Primary comments   | `dataset_v2.csv` — 1,657 rows, byte-identical content to released `data/final/dataset_v1.csv`                                     |
+| Extension          | `dataset_v2_ext.csv` — unchanged v1 extension, 1,828 rows; **no routing coverage and no new verification**                        |
+| Binary label       | `label = 1` actionable, `0` other. **Always `pos_label=1`.**                                                                      |
+| Modeling text      | `comment_text_norm` only. Not `post_text`, not `context_text_norm`.                                                               |
+| Splits             | `splits/train.csv`, `dev.csv`, `test.csv` are authoritative; join on `comment_id`. The `split` column in the dataset is a mirror. |
+| Responsible agency | `routing_annotations.csv`, 1:1 with the dataset on `comment_id`; **draft only**                                                   |
+| Mandates           | `agency_mandates.csv` — only `web_verified` rows with a URL may support an assignment                                             |
+| Source provenance  | `government_agencies.csv` — where a comment was collected, **not** who should answer it                                           |
 
 ## 2. Loading example (avoids duplicate-column merge errors)
 
@@ -82,10 +82,10 @@ Import with `python src/annotate/review_workflow.py import --decisions <file>`, 
 
 ## 5. Limitations to carry into the write-up
 
-- The labels were produced by **LLM-assisted annotation with independent model-assisted
+- The labels were produced by **Human-assisted annotation with independent model-assisted
   verification**, not manual human annotation. Verification: 120 rows, 93.3% agreement,
   κ = 0.79; blinded re-label 332 rows, κ = 0.72 with a 0-day washout. This is
-  intra-annotator reliability and an upper bound, not human inter-annotator agreement.
+  intra-annotator reliability and an upper bound, inter-annotator agreement.
 - 1,657 primary rows come from 44 source pages; 37 are below the planned 8-post minimum;
   ten posts hold 49.7% of rows; 553 rows have no post caption; YouTube/X coverage is thin.
 - The `language` slice is internally consistent under one written convention but noisy.

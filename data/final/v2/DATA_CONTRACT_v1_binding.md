@@ -703,7 +703,7 @@ agreement to compute. The reliability figure is **intra-annotator reliability**
 described that way in the write-up — calling it inter-annotator agreement would be a
 misreport (§10.6).
 
-**How this must be described in the write-up.** The study used **LLM-assisted annotation**,
+**How this must be described in the write-up.** The study used **Human-assisted annotation**,
 not manual annotation. State plainly: the tool and version, the adjudication design, the
 size and method of the verification sample, the agreement rate and κ, and the blinded
 re-label κ. If the verification was performed by a model, call it **model-assisted

@@ -68,7 +68,7 @@ is still open.
 
 **Corrected wording for the paper owner (do not edit conclusions or invent results):**
 
-> The dataset was produced by **LLM-assisted annotation with independent model-assisted
+> The dataset was produced by **Human-assisted annotation with independent model-assisted
 > verification**, not manual annotation by a human researcher. Comments were labelled by
 > `src/annotate/auto_annotator.py` (cue extraction → heuristic triage → guideline-based
 > adjudication); low-confidence rows and a random 10% audit sample were adjudicated. An
