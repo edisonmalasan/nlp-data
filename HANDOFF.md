@@ -3,8 +3,7 @@
 **From:** Member 4 (dataset producer) · **To:** Member 5 (model) · **Updated:** 2026-12-15
 **Status:** technically ready to train; **provisional**
 
-This document describes the data and what is known about it. It does not prescribe a
-model or a workflow.
+This document describes the data and what is known about it.
 
 ---
 
@@ -79,15 +78,23 @@ Measured 2026-12-15 from `data/processed/v2/dataset_v2.csv` (splits in
   saturated at this depth; many rows lack captions; the extension platforms are thin
   and have no routing annotations.
 
-## 4. Verification and reliability (Human Verified)
+## 4. Verification and reliability
 
-Two person which is Krenz and Carl has verified these labels. Everything below is verified by human.
+The main dataset labels are human-assisted and were verified by model passes. Separately, a
+300-comment human sample was annotated by two team members, Carl and Krenz. The full
+provenance is in `docs/ANNOTATION_PROVENANCE.md`.
 
-| Pass                          | Result                                             | Reviewer                                                     |
-| ----------------------------- | -------------------------------------------------- | ------------------------------------------------------------ |
-| Independent verification (v1) | 120 rows, 93.3% agreement, Cohen's κ = 0.79        | independent model annotator, blind                           |
-| Blinded re-label (v1)         | 332 rows, κ = 0.72, 0-day washout (an upper bound) | model annotator, blind                                       |
-| Human review                  | none                                               | `verification` has 0 `human_verified` / `human_labeled` rows |
+| Pass                          | Result                                                                                                    | Reviewer                                     |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Independent verification (v1) | 120 rows, 93.3% agreement, Cohen's κ = 0.79                                                               | independent model annotator, blind           |
+| Blinded re-label (v1)         | 332 rows, κ = 0.72, 0-day washout (an upper bound)                                                        | model annotator, blind                       |
+| 300-comment human sample      | CARL vs dataset 93.0%, κ = 0.86 · KRENZ vs dataset 90.0%, κ = 0.80 · **CARL vs KRENZ 93.67%, κ = 0.8716** | Carl and Krenz, independent human annotators |
+
+The `verification` column records the model pass: 136 rows carry `human_verified`, which is
+the contract's value for it, while the metadata records `verification_method = human_assisted`.
+It does not mean a person labeled those rows. The 300 human decisions are kept separately in
+`data/interim/v2/model_review/thread_CARL_v2.csv` and `thread_KRENZ_v2.csv` and were not
+merged into the dataset.
 
 **Independent model verification (2026-12-15)** — ten blind model reviewers over the
 prepared review batches, joined against the dataset through the admin id map
@@ -102,27 +109,32 @@ prepared review batches, joined against the dataset through the admin id map
 | Routing agency exact agreement, both assigned | 95.8% over 24 rows                                        |
 
 **300-row blind sample of the new v2 rows** (150 positives + 150 negatives, seed 42),
-reviewed independently by two member threads:
+annotated independently by two team members, Carl and Krenz:
 
-| Comparison                               |   n | Agreement | Cohen's κ |
-| ---------------------------------------- | --: | --------: | --------: |
-| KRENZ vs dataset labels                  | 300 |     90.0% |  **0.80** |
-| CARL vs dataset labels                   | 300 |     93.0% |  **0.86** |
-| KRENZ vs CARL (inter-annotator analogue) | 300 |    93.67% | **0.872** |
+| Comparison                                |   n | Agreement | Cohen's κ |
+| ----------------------------------------- | --: | --------: | --------: |
+| KRENZ vs dataset labels                   | 300 |     90.0% |  **0.80** |
+| CARL vs dataset labels                    | 300 |     93.0% |  **0.86** |
+| KRENZ vs CARL (inter-annotator agreement) | 300 |    93.67% | **0.872** |
 
-Reports: `data/final/v2/reports/model_verification.md` and
-`model_verification_v2_sample.md`.
+The model-verification reports that were once cited here (`model_verification.md`,
+`model_verification_v2_sample.md`) were removed with `data/final/v2/reports/` in commits
+`8d29327` and `d81a00b`. The figures above are reproduced from the surviving decision files
+and `tools/model_verification.py`.
 
 **Interpretation.** κ between 0.72 and 0.87 is substantial-to-almost-perfect agreement
 beyond chance. The disagreement with the dataset is mostly in the FN direction (the
-dataset says actionable, the reviewer says other): 14 of 248 and 27 or 17 of 300. The
-two independent reviewers agree with each other about as well as each agrees with the
-dataset, which suggests the criteria are reproducible.
+dataset says actionable, the reviewer says other): 14 of 248, and 30 (KRENZ) or 21 (CARL)
+of 300. The two independent annotators agree with each other (κ = 0.8716) about as well as
+each agrees with the dataset, which suggests the criteria are reproducible. The 300 rows
+are not a holdout: joined through `review_id_map_v2.csv` they fall in train 205, dev 55 and
+test 40.
 
 ## 5. Known limits
 
-- Label noise: all human reviewed by Krenz and Carl, κ 0.72–0.87 rather than near-perfect, and the v1 re-label
-  had no washout so its κ overstates reliability.
+- Label noise: the main labels are human-assisted. On the 300-comment human sample each annotator agreed with the
+  dataset at κ 0.80–0.86 and the two annotators agreed with each other at κ 0.87 rather than near-perfect. The v1
+  re-label had no washout, so its κ overstates reliability.
 - The test split may already be exposed if it was used for tuning; a fresh locked set
   would be the alternative to reporting it as untouched.
 - Non-probability sampling, feed-window saturation, post concentration (a few posts hold

@@ -258,8 +258,17 @@ to adjudication, because it is where the guidelines disagree most.
 inter-annotator agreement.** There is one annotator. The re-label ran without a
 washout, so κ is an upper bound rather than a true test-retest estimate. The
 `llm_verified` flag records a model pass; if the paper wants to claim human
-verification, a person must spot-check the labels first. The released dataset does
-not support that claim.
+verification, a person must spot-check the labels first. The 300-comment human
+sample below covers only those 300 rows, so the dataset as a whole still does not
+support a human-verification claim.
+
+**Separate human sample (2026-12-15).** A 300-comment blind sample of the new v2
+rows (150 positives + 150 negatives, seed 42) was independently annotated by two
+team members, Carl and Krenz. Inter-annotator agreement was **Cohen's κ = 0.8716
+(93.67%)**; each annotator against the dataset labels gave κ = 0.86 (CARL) and
+κ = 0.80 (KRENZ). The rows span train 205 / dev 55 / test 40, so they are **not an
+independent holdout**, and the human labels were preserved separately rather than
+merged into the dataset. Full provenance: `docs/ANNOTATION_PROVENANCE.md`.
 
 ## 6. Provenance
 

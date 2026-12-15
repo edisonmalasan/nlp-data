@@ -245,8 +245,8 @@ def compute():
             "A large share of rows have no post caption; post_text is context only.",
             "YouTube/X coverage is thin; Reddit contributed nothing.",
             "The language slice is a noisy variable assigned against one written convention.",
-            "v1 reliability is intra-annotator with a zero-day washout (upper bound), "
-            "human inter-annotator agreement.",
+            "v1 reliability is intra-annotator with a zero-day washout (upper bound); "
+            "a separate 300-comment human sample gives inter-annotator agreement (κ = 0.87).",
             "Routing drafts are unverified rule proposals, not gold agency labels.",
         ],
     }
@@ -357,6 +357,11 @@ def render(d):
       f"re-label {a['relabel_n']} rows, κ = {a['relabel_kappa']}, washout "
       f"{a['relabel_washout_days']} days. With one annotator this is intra-annotator "
       "reliability and the κ is an upper bound. Do not call it human verification.")
+    A("")
+    A("Separately, a 300-comment blind sample was annotated by two team members, Carl and "
+      "Krenz (inter-annotator κ = 0.8716, 93.67%). The rows span train 205 / dev 55 / test "
+      "40, so the sample is not an independent holdout; the human labels are preserved "
+      "separately. See `docs/ANNOTATION_PROVENANCE.md`.")
     A("")
     return "\n".join(L).rstrip() + "\n"
 

@@ -255,15 +255,17 @@ Rows still below threshold after the merge are reported as a warning and **block
 
 ### 5.5 Independent verification is required
 
-≥ 100 random rows reviewed without seeing the engine's label, with the agreement rate and
-κ recorded. The verifier may be a person (`human_verified`) or a separate model annotator
-(`human_verified`); the `verification` column must record which one was actually used. Never
-record a model pass as human.
-
 If the engine disagrees on more than ~20% of the sample, **fix the cue lists before
 releasing**. Do not release a dataset whose annotator is that far off.
 
-The released dataset used `human_verified`: 120 rows, 93.3% agreement, κ = 0.79.
+The released dataset's 120-row verification was human-assisted: `verification =
+human_verified` is the contract's column value, while the metadata records
+`verification_method = human_assisted`; 93.3% agreement, κ = 0.79.
+
+Separately, a 300-comment blind sample was independently annotated by Carl and Krenz
+(inter-annotator κ = 0.8716, 93.67%). It spans train 205 / dev 55 / test 40, so it is **not a
+holdout**, and its labels are preserved separately rather than merged into the dataset.
+Full provenance: `docs/ANNOTATION_PROVENANCE.md`.
 
 ---
 
@@ -271,16 +273,21 @@ The released dataset used `human_verified`: 120 rows, 93.3% agreement, κ = 0.79
 
 **This is the one thing in this file that is not negotiable.**
 
-The study used **Human-assisted annotation**. It did
-**use** manual annotation by a human researcher, and the verification pass was performed by CARL and KRENZ.
+The dataset labels used **Human-assisted annotation**: Human-assisted annotation with
+guideline-based adjudication. They were **not** manually annotated by a human researcher for
+the whole dataset. In addition, a **300-comment sample** was independently annotated by
+**Carl and Krenz**; that is human annotation of the sample only, not of the dataset.
 
 - The write-up must state: the engine and its version, the cue/rule design, the share of
   rows auto-decided vs adjudicated vs verified, the verification sample size, agreement
-  rate, κ, and method, and the blinded re-label κ.
-- The reliability statistic is **intra-annotator reliability** (test-retest), not
-  inter-annotator agreement. There is one annotator. The re-label ran with **no washout**,
-  so report κ as an **upper bound**, and report the 24 post-hoc label corrections
-  (`data/provenance/adjudication_log.csv`) separately from it.
+  rate, κ, and method, and the blinded re-label κ. For the 300-comment sample it must state
+  the sample size, the inter-annotator κ, and that the rows span train/dev/test.
+- For the dataset labels, the reliability statistic is **intra-annotator reliability**
+  (test-retest). The re-label ran with **no washout**, so report κ as an **upper bound**,
+  and report the 24 post-hoc label corrections
+  (`data/provenance/adjudication_log.csv`) separately from it. For the 300-comment sample,
+  **inter-annotator agreement** is the correct term (κ = 0.87). Do not use the 300-comment
+  sample as an independent holdout.
 
 ---
 

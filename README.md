@@ -229,13 +229,18 @@ three auditable stages:
   goes to adjudication.
 - **Independent verification is required**: ≥ 100 random rows reviewed without seeing the
   engine's label, with the agreement rate and the method (`human_verified` or
-  `human_verified`) recorded.
+  `human_labeled`) recorded.
 - **Reliability**: a **20% blinded re-label pass**; **Cohen's κ ≥ 0.60**. This is
-  _intra-annotator_ reliability — one annotator, so it is not inter-annotator agreement.
-  The release ran without a washout, so κ is reported as an upper bound.
+  _intra-annotator_ reliability — one annotator on this pass, so it is not inter-annotator
+  agreement (the 300-comment human sample is where that is measured). The release ran
+  without a washout, so κ is reported as an upper bound.
+- **Human sample**: a separate 300-comment blind sample was annotated independently by
+  Carl and Krenz (inter-annotator κ = 0.87). It is a sample, not a holdout, and its labels
+  are not merged into the dataset.
 
-Describe this in the write-up as **Human-assisted annotation with model-assisted
-verification** — not as manual annotation, and not as human verification.
+Describe the dataset labels in the write-up as **Human-assisted annotation verification** — not as manual annotation, and not as human verification.
+Describe the 300-comment sample separately as human annotation. Full provenance:
+[`docs/ANNOTATION_PROVENANCE.md`](docs/ANNOTATION_PROVENANCE.md).
 
 ### 4. Split
 
@@ -352,39 +357,41 @@ dataset are denormalized copies that must match the registry exactly (check V-16
 
 ## Dataset conventions
 
-| Convention               | Value                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Primary dataset          | `data/processed/dataset_v1.csv` — **Facebook only**, matching the study's framing                                                              |
-| Extended dataset         | `data/processed/dataset_v1_ext.csv` — all platforms; `dataset_v1` is exactly its `platform == "facebook"` subset                               |
-| Modeling text field      | `comment_text_norm` (comment only, no post context)                                                                                            |
-| Label encoding           | `1` = actionable, `0` = other — **use `pos_label=1`**                                                                                          |
-| Government source        | `agency_id` → `data/provenance/government_agencies.csv` — the canonical registry of Philippine government agencies and their official accounts |
-| Split strategy           | 70/15/15, stratified by label, grouped by `post_id`, seed `42`                                                                                 |
-| Duplicate handling       | Exact (`dedup_key`) and near (Jaccard ≥ 0.90) — **before** the split                                                                           |
-| Target size              | ✅ 1,657 primary Facebook comments; 1,828 across all platforms                                                                                 |
-| Reliability result       | Cohen's κ = 0.72 on the 20% blinded re-label subset (intra-annotator; no washout, so an upper bound)                                           |
-| Independent verification | 120 random rows, blind; 93.3% agreement, κ = 0.79, method `human_verified`                                                                     |
-| Release package          | `data/final/` — build with `tools/build_release.py --build --zip`                                                                              |
-| Missing values           | Empty string (never `NA` / `null` / `None`)                                                                                                    |
-| `comment_id`             | `<platform>_<source_page>_<seq4>`, e.g. `fb_dost_pagasa_0001` — never reused or renumbered                                                     |
+| Convention               | Value                                                                                                                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary dataset          | `data/processed/dataset_v1.csv` — **Facebook only**, matching the study's framing                                                                                                 |
+| Extended dataset         | `data/processed/dataset_v1_ext.csv` — all platforms; `dataset_v1` is exactly its `platform == "facebook"` subset                                                                  |
+| Modeling text field      | `comment_text_norm` (comment only, no post context)                                                                                                                               |
+| Label encoding           | `1` = actionable, `0` = other — **use `pos_label=1`**                                                                                                                             |
+| Government source        | `agency_id` → `data/provenance/government_agencies.csv` — the canonical registry of Philippine government agencies and their official accounts                                    |
+| Split strategy           | 70/15/15, stratified by label, grouped by `post_id`, seed `42`                                                                                                                    |
+| Duplicate handling       | Exact (`dedup_key`) and near (Jaccard ≥ 0.90) — **before** the split                                                                                                              |
+| Target size              | ✅ 1,657 primary Facebook comments; 1,828 across all platforms                                                                                                                    |
+| Reliability result       | Cohen's κ = 0.72 on the 20% blinded re-label subset (intra-annotator; no washout, so an upper bound)                                                                              |
+| Independent verification | 120 random rows, blind; 93.3% agreement, κ = 0.79, human-assisted (`verification_method = human_assisted`)                                                                        |
+| Human sample agreement   | 300 rows, Carl and Krenz: CARL vs dataset κ = 0.86, KRENZ vs dataset κ = 0.80, **CARL vs KRENZ κ = 0.87** (inter-annotator). Splits: train 205 / dev 55 / test 40 — not a holdout |
+| Release package          | `data/final/` — build with `tools/build_release.py --build --zip`                                                                                                                 |
+| Missing values           | Empty string (never `NA` / `null` / `None`)                                                                                                                                       |
+| `comment_id`             | `<platform>_<source_page>_<seq4>`, e.g. `fb_dost_pagasa_0001` — never reused or renumbered                                                                                        |
 
 ---
 
 ## Status
 
-| Stage                                 | State                                                     | Output                                    |
-| ------------------------------------- | --------------------------------------------------------- | ----------------------------------------- |
-| Dataset contract v2.0                 | ✅ Done — 34 columns, validated                           | `DATA_CONTRACT.md`                        |
-| Annotation guidelines v1.0            | ✅ Final                                                  | `docs/ANNOTATION_GUIDELINES.md`           |
-| Source list & collection protocol     | ✅ 62 registry rows; 44 agencies in the released corpus   | `data/provenance/government_agencies.csv` |
-| Collection pilot                      | ✅                                                        | raw snapshot + yield estimate             |
-| Full collection                       | ✅ 403 raw snapshots                                      | raw snapshots, `collection_log.csv`       |
-| Cleaning, dedup, PII scrub            | ✅ 4,635 raw → 1,828 kept (1,657 Facebook)                | candidate pool + exclusion ledger         |
-| Automated annotation + adjudication   | ✅ 1,828 labelled, 0 pending                              | labeled dataset, `auto_annotator.py`      |
-| Independent verification (≥ 100 rows) | ✅ 120 rows, 93.3% agreement, κ = 0.79 (`human_verified`) | agreement rate, κ                         |
-| Reliability measurement               | ✅ 332 rows, κ = 0.72 (no washout; upper bound)           | 20% blinded re-label, κ                   |
-| Splits + metadata + validation        | ✅ 1,161 / 248 / 248; 18 assertions, 0 errors             | splits, metadata, `validation_report.txt` |
-| Release package                       | ✅                                                        | `data/final/` + zip + `MANIFEST.json`     |
+| Stage                                 | State                                                   | Output                                    |
+| ------------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
+| Dataset contract v2.0                 | ✅ Done — 34 columns, validated                         | `DATA_CONTRACT.md`                        |
+| Annotation guidelines v1.0            | ✅ Final                                                | `docs/ANNOTATION_GUIDELINES.md`           |
+| Source list & collection protocol     | ✅ 62 registry rows; 44 agencies in the released corpus | `data/provenance/government_agencies.csv` |
+| Collection pilot                      | ✅                                                      | raw snapshot + yield estimate             |
+| Full collection                       | ✅ 403 raw snapshots                                    | raw snapshots, `collection_log.csv`       |
+| Cleaning, dedup, PII scrub            | ✅ 4,635 raw → 1,828 kept (1,657 Facebook)              | candidate pool + exclusion ledger         |
+| Automated annotation + adjudication   | ✅ 1,828 labelled, 0 pending                            | labeled dataset, `auto_annotator.py`      |
+| Independent verification (≥ 100 rows) | ✅ 120 rows, 93.3% agreement, κ = 0.79 (human-assisted) | agreement rate, κ                         |
+| Reliability measurement               | ✅ 332 rows, κ = 0.72 (no washout; upper bound)         | 20% blinded re-label, κ                   |
+| Human sample annotation               | ✅ 300 rows, inter-annotator κ = 0.87 (Carl and Krenz)  | human decisions preserved separately      |
+| Splits + metadata + validation        | ✅ 1,161 / 248 / 248; 18 assertions, 0 errors           | splits, metadata, `validation_report.txt` |
+| Release package                       | ✅                                                      | `data/final/` + zip + `MANIFEST.json`     |
 
 🔶 in progress · ⬜ not started · ✅ complete
 

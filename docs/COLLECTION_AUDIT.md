@@ -70,9 +70,11 @@ A passing page verdict verifies _who published the post_, not _who must answer_.
 - A large share of rows have no post caption; post_text is context only.
 - YouTube/X coverage is thin; Reddit contributed nothing.
 - The language slice is a noisy variable assigned against one written convention.
-- v1 reliability is intra-annotator with a zero-day washout (upper bound), human inter-annotator agreement.
+- v1 reliability is intra-annotator with a zero-day washout (upper bound); a separate 300-comment human sample gives inter-annotator agreement (κ = 0.87).
 - Routing drafts are unverified rule proposals, not gold agency labels.
 
 ## 6. Annotation reality
 
-Labels were produced by manual human labeling. Verification: 120 rows, agreement 93.3%, κ = 0.792; blinded re-label 332 rows, κ = 0.7225, washout 0 days. With one annotator this is intra-annotator reliability and the κ is an upper bound. Do not call it human verification.
+Labels were produced by **Human-assisted annotation with independent model verification**, not by manual human labeling. Verification: 120 rows, agreement 93.3%, κ = 0.792; blinded re-label 332 rows, κ = 0.7225, washout 0 days. With one annotator this is intra-annotator reliability and the κ is an upper bound. Do not call it human verification.
+
+Separately, a 300-comment blind sample was annotated by two team members, Carl and Krenz (inter-annotator κ = 0.8716, 93.67%). The rows span train 205 / dev 55 / test 40, so the sample is not an independent holdout; the human labels are preserved separately. See `docs/ANNOTATION_PROVENANCE.md`.
